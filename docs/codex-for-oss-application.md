@@ -4,7 +4,7 @@ Use this as a draft for the OpenAI Codex for Open Source application form. Revie
 
 ## Repository URL
 
-`https://github.com/Clayprocess/ConfirmStruct`
+`https://github.com/Clayprocess/ConfirmStruct-open-source`
 
 Use the final public repository URL after it is created.
 
