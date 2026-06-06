@@ -1,0 +1,3399 @@
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-panel *,
+#confirmstruct-mvp-toggle,
+#confirmstruct-mvp-toggle *,
+.cs-tooltip {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-toggle,
+.cs-tooltip {
+  --cs-lg-radius-panel: 30px;
+  --cs-lg-radius-card: 24px;
+  --cs-lg-radius-control: 18px;
+  --cs-lg-radius-inner: 14px;
+  --cs-lg-radius-pill: 999px;
+  --cs-lg-blur-panel: 22px;
+  --cs-lg-blur-control: 16px;
+  --cs-lg-saturate: 180%;
+  --cs-lg-brightness: 1.08;
+  --cs-lg-contrast: 1.04;
+  --cs-lg-border-light: rgba(255, 255, 255, 0.66);
+  --cs-lg-border-dark: rgba(15, 23, 42, 0.1);
+  --cs-lg-text: rgba(15, 23, 42, 0.92);
+  --cs-lg-text-soft: rgba(51, 65, 85, 0.72);
+  --cs-lg-success: rgba(52, 199, 89, 0.92);
+  --cs-lg-warning: rgba(255, 159, 10, 0.92);
+  --cs-lg-error: rgba(255, 69, 58, 0.92);
+  --cs-lg-accent: rgba(0, 122, 255, 0.88);
+  --cs-lg-motion: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-lg-x: 24%;
+  --cs-lg-y: 12%;
+}
+
+.cs-lg-glass {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--cs-lg-text);
+  border: 1px solid color-mix(in srgb, var(--cs-lg-border-light), transparent 18%);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.34) 42%,
+      rgba(255, 255, 255, 0.18) 100%
+    ),
+    radial-gradient(
+      circle at 16% 0%,
+      rgba(255, 255, 255, 0.76),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(255, 255, 255, 0.12),
+      transparent 42%
+    );
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-panel))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-panel))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  box-shadow:
+    0 28px 70px rgba(15, 23, 42, 0.22),
+    0 8px 18px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.10),
+    inset 0 0 24px rgba(255, 255, 255, 0.18);
+  transition:
+    transform var(--cs-lg-motion),
+    border-color var(--cs-lg-motion),
+    box-shadow var(--cs-lg-motion),
+    filter var(--cs-lg-motion),
+    opacity var(--cs-lg-motion);
+}
+
+.cs-lg-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.96),
+      rgba(255, 255, 255, 0.24) 30%,
+      rgba(15, 23, 42, 0.12) 72%,
+      rgba(255, 255, 255, 0.52)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.cs-lg-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%),
+      rgba(255, 255, 255, 0.58),
+      rgba(255, 255, 255, 0.14) 18%,
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.16) 46%,
+      transparent 74%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.68;
+  transition: opacity var(--cs-lg-motion);
+}
+
+.cs-lg-glass > * {
+  position: relative;
+  z-index: 3;
+}
+
+.cs-lg-glass:hover {
+  transform: translateY(-1px) scale(1.006);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 32px 82px rgba(15, 23, 42, 0.24),
+    0 10px 24px rgba(15, 23, 42, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.12),
+    inset 0 0 28px rgba(255, 255, 255, 0.22);
+}
+
+.cs-lg-glass:hover::after {
+  opacity: 0.86;
+}
+
+.cs-lg-glass:hover::before {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 1),
+      rgba(255, 255, 255, 0.30) 30%,
+      rgba(15, 23, 42, 0.14) 72%,
+      rgba(255, 255, 255, 0.60)
+    );
+}
+
+.cs-lg-control:active,
+.cs-lg-primary:active,
+.cs-lg-launcher:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.cs-lg-glass:disabled,
+.cs-lg-glass[disabled] {
+  pointer-events: none;
+  filter: saturate(0.62) brightness(0.96);
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+.cs-lg-glass:disabled::after,
+.cs-lg-glass[disabled]::after {
+  opacity: 0.2;
+}
+
+.cs-lg-surface,
+.cs-lg-surface-row,
+.cs-lg-surface-inline {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.30), rgba(245, 250, 255, 0.12) 58%, rgba(231, 242, 255, 0.08)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.30), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.08), transparent 42%);
+  -webkit-backdrop-filter:
+    blur(14px)
+    saturate(155%)
+    brightness(1.05)
+    contrast(1.03);
+  backdrop-filter:
+    blur(14px)
+    saturate(155%)
+    brightness(1.05)
+    contrast(1.03);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    inset 0 0 18px rgba(255, 255, 255, 0.10);
+  transition:
+    transform var(--cs-lg-motion),
+    border-color var(--cs-lg-motion),
+    box-shadow var(--cs-lg-motion),
+    background var(--cs-lg-motion);
+}
+
+.cs-lg-surface-row,
+.cs-lg-surface-inline {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(245, 250, 255, 0.10)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.20), transparent 38%);
+  -webkit-backdrop-filter:
+    blur(9px)
+    saturate(135%)
+    brightness(1.03)
+    contrast(1.02);
+  backdrop-filter:
+    blur(9px)
+    saturate(135%)
+    brightness(1.03)
+    contrast(1.02);
+  box-shadow:
+    0 5px 14px rgba(15, 23, 42, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.045);
+}
+
+.cs-lg-surface::before,
+.cs-lg-surface-row::before,
+.cs-lg-surface-inline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.74),
+      rgba(255, 255, 255, 0.18) 36%,
+      rgba(15, 23, 42, 0.08) 74%,
+      rgba(255, 255, 255, 0.38)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.cs-lg-surface::after,
+.cs-lg-surface-row::after,
+.cs-lg-surface-inline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%),
+      rgba(255, 255, 255, 0.30),
+      rgba(255, 255, 255, 0.08) 18%,
+      transparent 38%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.54;
+  transition: opacity var(--cs-lg-motion);
+}
+
+.cs-lg-surface > *,
+.cs-lg-surface-row > *,
+.cs-lg-surface-inline > * {
+  position: relative;
+  z-index: 3;
+}
+
+.cs-lg-surface:hover,
+.cs-lg-surface-row:hover,
+.cs-lg-surface-inline:hover {
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.095),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.07),
+    inset 0 0 20px rgba(255, 255, 255, 0.12);
+}
+
+.cs-lg-surface:hover::after,
+.cs-lg-surface-row:hover::after,
+.cs-lg-surface-inline:hover::after {
+  opacity: 0.72;
+}
+
+#confirmstruct-mvp-panel {
+  all: initial;
+  box-sizing: border-box;
+  --cs-radius-panel: 30px;
+  --cs-radius-card: 22px;
+  --cs-radius-control: 17px;
+  --cs-radius-pill: 999px;
+  --cs-gap-1: 4px;
+  --cs-gap-2: 8px;
+  --cs-gap-3: 10px;
+  --cs-gap-4: 14px;
+  --cs-gap-5: 18px;
+  --cs-font-xs: 10px;
+  --cs-font-sm: 11px;
+  --cs-font-md: 12px;
+  --cs-font-lg: 14px;
+  --cs-font-xl: 18px;
+  --cs-text-strong: rgba(20, 26, 38, 0.94);
+  --cs-text: rgba(31, 40, 56, 0.82);
+  --cs-text-soft: rgba(52, 64, 84, 0.62);
+  --cs-line: rgba(255, 255, 255, 0.24);
+  --cs-line-soft: rgba(116, 139, 170, 0.08);
+  --cs-glass-strong: rgba(248, 251, 255, 0.12);
+  --cs-glass-card: rgba(255, 255, 255, 0.08);
+  --cs-glass-soft: rgba(255, 255, 255, 0.04);
+  --cs-blue: #2f7cf6;
+  --cs-blue-soft: rgba(47, 124, 246, 0.15);
+  --cs-green: #2f9e65;
+  --cs-green-soft: rgba(47, 158, 101, 0.16);
+  --cs-amber: #b97918;
+  --cs-amber-soft: rgba(184, 122, 24, 0.16);
+  --cs-red: #ca4a52;
+  --cs-red-soft: rgba(202, 74, 82, 0.15);
+  --cs-shadow-panel: 0 22px 58px rgba(38, 51, 77, 0.16), 0 7px 20px rgba(38, 51, 77, 0.06);
+  --cs-shadow-card: 0 8px 18px rgba(38, 51, 77, 0.04);
+  --cs-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(26, 50, 92, 0.03);
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: min(336px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  z-index: 2147483647;
+  color: var(--cs-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: var(--cs-font-md);
+  line-height: 1.35;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--cs-radius-panel);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(235, 244, 255, 0.025) 54%, rgba(248, 251, 255, 0.06)),
+    rgba(247, 251, 255, 0.035);
+  box-shadow: var(--cs-shadow-panel);
+  -webkit-backdrop-filter: blur(10px) saturate(1.65) contrast(1.03);
+  backdrop-filter: blur(10px) saturate(1.65) contrast(1.03);
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+#confirmstruct-mvp-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+#confirmstruct-mvp-panel.cs-panel-hidden {
+  display: none !important;
+}
+
+#confirmstruct-mvp-panel.cs-dragging {
+  user-select: none;
+}
+
+#confirmstruct-mvp-panel .cs-panel-glow {
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(var(--cs-radius-panel) - 1px);
+  box-shadow: var(--cs-highlight);
+  pointer-events: none;
+}
+
+#confirmstruct-mvp-panel .cs-panel-scroll {
+  max-height: calc(100vh - 80px);
+  overflow: auto;
+  padding: 0 10px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 91, 124, 0.32) transparent;
+}
+
+#confirmstruct-mvp-panel .cs-panel-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+#confirmstruct-mvp-panel .cs-panel-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--cs-radius-pill);
+  background: rgba(71, 91, 124, 0.26);
+  background-clip: padding-box;
+}
+
+#confirmstruct-mvp-toggle {
+  all: initial;
+  box-sizing: border-box;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 122px;
+  height: 42px;
+  padding: 0 12px 0 10px;
+  color: rgba(20, 26, 38, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: var(--cs-radius-pill, 999px);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(233, 242, 255, 0.58)),
+    rgba(248, 251, 255, 0.7);
+  box-shadow: 0 16px 36px rgba(38, 51, 77, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+#confirmstruct-mvp-toggle[hidden] {
+  display: none !important;
+}
+
+#confirmstruct-mvp-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 20px 42px rgba(38, 51, 77, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+#confirmstruct-mvp-toggle:active,
+#confirmstruct-mvp-toggle.cs-dragging {
+  cursor: grabbing;
+  transform: translateY(0) scale(0.985);
+  user-select: none;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--cs-blue, #2f7cf6);
+  border-radius: var(--cs-radius-pill, 999px);
+  background: rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cs-blue, #2f7cf6);
+  box-shadow: 0 0 0 4px rgba(47, 124, 246, 0.12);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot[data-cs-tone="success"] {
+  background: var(--cs-green, #2f9e65);
+  box-shadow: 0 0 0 4px rgba(47, 158, 101, 0.12);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot[data-cs-tone="warn"] {
+  background: var(--cs-amber, #b97918);
+  box-shadow: 0 0 0 4px rgba(184, 122, 24, 0.13);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot[data-cs-tone="error"] {
+  background: var(--cs-red, #ca4a52);
+  box-shadow: 0 0 0 4px rgba(202, 74, 82, 0.13);
+}
+
+#confirmstruct-mvp-panel .cs-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-gap-3);
+  min-height: 48px;
+  padding: 10px 10px 8px;
+  cursor: move;
+  touch-action: none;
+}
+
+#confirmstruct-mvp-panel .cs-brand,
+#confirmstruct-mvp-panel .cs-header-actions,
+#confirmstruct-mvp-panel .cs-secondary-actions,
+#confirmstruct-mvp-panel .cs-status-topline,
+#confirmstruct-mvp-panel .cs-result-head,
+#confirmstruct-mvp-panel .cs-panel-section-head,
+#confirmstruct-mvp-panel .cs-detail-row,
+#confirmstruct-mvp-panel .cs-disclosure summary,
+#confirmstruct-mvp-panel .cs-details summary {
+  display: flex;
+  align-items: center;
+}
+
+#confirmstruct-mvp-panel .cs-brand {
+  min-width: 0;
+  gap: var(--cs-gap-2);
+}
+
+#confirmstruct-mvp-panel .cs-brand-mark {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: var(--cs-blue);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--cs-lg-radius-control);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(246, 249, 252, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 18px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+#confirmstruct-mvp-panel .cs-brand-mark:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-brand-copy {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+#confirmstruct-mvp-panel .cs-brand-name {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+  font-weight: 720;
+}
+
+#confirmstruct-mvp-panel .cs-brand-version {
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+  font-weight: 560;
+}
+
+#confirmstruct-mvp-panel .cs-header-actions {
+  flex: 0 0 auto;
+  gap: 7px;
+}
+
+#confirmstruct-mvp-panel .cs-icon,
+#confirmstruct-mvp-toggle .cs-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+#confirmstruct-mvp-panel .cs-icon-btn,
+#confirmstruct-mvp-panel .cs-btn {
+  appearance: none;
+  border: 0;
+  font: inherit;
+}
+
+#confirmstruct-mvp-panel .cs-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: rgba(31, 45, 68, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: var(--cs-lg-radius-control);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+#confirmstruct-mvp-panel .cs-icon-btn:hover,
+#confirmstruct-mvp-panel .cs-icon-btn.cs-active {
+  color: var(--cs-blue);
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.58);
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-icon-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+#confirmstruct-mvp-panel .cs-status-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--cs-gap-2);
+  align-items: center;
+  min-height: 58px;
+  margin: 0 0 var(--cs-gap-2);
+  padding: 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(237, 246, 255, 0.018));
+  overflow: hidden;
+  box-shadow: var(--cs-shadow-card), var(--cs-highlight);
+}
+
+#confirmstruct-mvp-panel .cs-progress-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--cs-blue);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.14) 0 56%, transparent 58%),
+    conic-gradient(rgba(91, 109, 137, 0.72) 0 66%, rgba(86, 108, 138, 0.14) 66% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 18px rgba(15, 23, 42, 0.08);
+}
+
+#confirmstruct-mvp-panel .cs-progress-ring.cs-is-active {
+  animation: cs-ring-spin 1.3s linear infinite;
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="success"] .cs-progress-ring {
+  color: var(--cs-green);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.14) 0 56%, transparent 58%),
+    conic-gradient(var(--cs-green) 0 100%, rgba(86, 108, 138, 0.14) 100%);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="warn"] .cs-progress-ring {
+  color: var(--cs-amber);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.14) 0 56%, transparent 58%),
+    conic-gradient(var(--cs-amber) 0 76%, rgba(86, 108, 138, 0.14) 76% 100%);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="error"] .cs-progress-ring {
+  color: var(--cs-red);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.14) 0 56%, transparent 58%),
+    conic-gradient(var(--cs-red) 0 100%, rgba(86, 108, 138, 0.14) 100%);
+}
+
+#confirmstruct-mvp-panel .cs-status-copy {
+  min-width: 0;
+}
+
+#confirmstruct-mvp-panel .cs-status-topline {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#confirmstruct-mvp-panel .cs-status-label {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-xl);
+  font-weight: 760;
+  line-height: 1.1;
+}
+
+#confirmstruct-mvp-panel .cs-status-text {
+  margin-top: 2px;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-sm);
+  line-height: 1.4;
+}
+
+#confirmstruct-mvp-panel .cs-pill,
+#confirmstruct-mvp-panel .cs-mini-badge,
+#confirmstruct-mvp-panel .cs-section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+  padding: 2px 7px;
+  color: rgba(43, 56, 78, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: var(--cs-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  font-size: var(--cs-font-xs);
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-pill-warn {
+  color: var(--cs-amber);
+  background: var(--cs-amber-soft);
+}
+
+#confirmstruct-mvp-panel .cs-action-dock {
+  display: grid;
+  gap: 6px;
+  margin-bottom: var(--cs-gap-2);
+}
+
+#confirmstruct-mvp-panel .cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  min-width: 0;
+  padding: 0 12px;
+  color: rgba(26, 36, 53, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: var(--cs-radius-control);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  font-size: var(--cs-font-sm);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+#confirmstruct-mvp-panel .cs-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 18px rgba(38, 51, 77, 0.08);
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+#confirmstruct-mvp-panel .cs-btn:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main {
+  position: relative;
+  width: 100%;
+  height: 38px;
+  color: rgba(17, 30, 50, 0.90);
+  border-color: rgba(255, 255, 255, 0.62);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(246, 249, 252, 0.24));
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  font-size: var(--cs-font-md);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main:hover:not(:disabled) {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.60), rgba(246, 249, 252, 0.30)),
+    radial-gradient(circle at 24% 12%, rgba(255, 255, 255, 0.30), transparent 36%);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.70);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: cs-shimmer 1.25s ease-in-out infinite;
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: var(--cs-lg-radius-control);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(246, 249, 252, 0.10)),
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.22), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn {
+  flex: 1 1 0;
+  height: 34px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:last-child {
+  border-right: 0;
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:hover:not(:disabled) {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.22), transparent 38%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  transform: none;
+}
+
+#confirmstruct-mvp-panel .cs-fallback-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#confirmstruct-mvp-panel .cs-fallback-actions[hidden] {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-fallback-actions .cs-btn {
+  height: 32px;
+}
+
+#confirmstruct-mvp-panel .cs-btn-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+#confirmstruct-mvp-panel .cs-summary-grid {
+  display: block;
+  margin-bottom: 0;
+}
+
+#confirmstruct-mvp-panel .cs-overview-card {
+  display: grid;
+  gap: 8px;
+  padding: 9px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: var(--cs-highlight);
+}
+
+#confirmstruct-mvp-panel .cs-overview-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#confirmstruct-mvp-panel .cs-overview-bank {
+  min-width: 0;
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+  font-weight: 740;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-overview-file {
+  flex: 0 0 auto;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+  font-weight: 650;
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: var(--cs-lg-radius-inner);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(246, 249, 252, 0.08)),
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.20), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.045);
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px 4px;
+  color: var(--cs-text-soft);
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--cs-font-xs);
+  font-weight: 620;
+  text-align: center;
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics span:last-child {
+  border-right: 0;
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics strong {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+}
+
+#confirmstruct-mvp-panel .cs-summary-card {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 2px 7px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  background: var(--cs-glass-card);
+  box-shadow: var(--cs-highlight);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+#confirmstruct-mvp-panel .cs-summary-card:hover {
+  border-color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-summary-icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: rgba(54, 78, 116, 0.78);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#confirmstruct-mvp-panel .cs-summary-card[data-cs-tone="success"] .cs-summary-icon {
+  color: var(--cs-green);
+  background: var(--cs-green-soft);
+}
+
+#confirmstruct-mvp-panel .cs-summary-card[data-cs-tone="warn"] .cs-summary-icon {
+  color: var(--cs-amber);
+  background: var(--cs-amber-soft);
+}
+
+#confirmstruct-mvp-panel .cs-summary-value {
+  min-width: 0;
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+  font-weight: 760;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-summary-label {
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+}
+
+#confirmstruct-mvp-panel .cs-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  min-height: 24px;
+  margin: -2px 0 var(--cs-gap-2);
+  padding: 6px 16px 5px;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: var(--cs-highlight);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure {
+  margin-bottom: var(--cs-gap-2);
+  overflow: hidden;
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--cs-highlight);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary {
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 8px 10px;
+  color: var(--cs-text);
+  font-size: var(--cs-font-sm);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  color: rgba(54, 78, 116, 0.74);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure-hint {
+  flex: 0 0 auto;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+  font-weight: 620;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure-body {
+  padding: 0 8px 8px;
+}
+
+#confirmstruct-mvp-panel .cs-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-width: 0;
+  color: var(--cs-text-soft);
+  font-size: 0;
+  font-weight: 650;
+  text-align: center;
+}
+
+#confirmstruct-mvp-panel .cs-step-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(71, 84, 107, 0.24);
+  box-shadow: none;
+}
+
+#confirmstruct-mvp-panel .cs-step-dot .cs-icon {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-step-line {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 6px);
+  width: calc(100% - 12px);
+  height: 1px;
+  background: rgba(91, 109, 137, 0.16);
+}
+
+#confirmstruct-mvp-panel .cs-step-label {
+  display: none;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="done"] {
+  color: var(--cs-green);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="done"] .cs-step-dot {
+  background: var(--cs-green);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="active"] {
+  color: rgba(71, 84, 107, 0.82);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="active"] .cs-step-dot {
+  background: rgba(92, 107, 128, 0.78);
+  animation: cs-soft-pulse 1.6s ease-in-out infinite;
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="failed"] {
+  color: var(--cs-red);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="failed"] .cs-step-dot {
+  background: var(--cs-red);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="skipped"] .cs-step-dot {
+  background: rgba(74, 88, 110, 0.34);
+}
+
+#confirmstruct-mvp-panel .cs-section-panel,
+#confirmstruct-mvp-panel .cs-result-card,
+#confirmstruct-mvp-panel .cs-details {
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--cs-highlight);
+}
+
+#confirmstruct-mvp-panel .cs-section-panel {
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+#confirmstruct-mvp-panel .cs-panel-section-head {
+  justify-content: space-between;
+  gap: var(--cs-gap-2);
+  min-height: 34px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--cs-line-soft);
+  border-radius: calc(var(--cs-lg-radius-card) - 2px) calc(var(--cs-lg-radius-card) - 2px) 0 0;
+}
+
+#confirmstruct-mvp-panel .cs-panel-section-title {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+  font-weight: 730;
+}
+
+#confirmstruct-mvp-panel .cs-panel-section-meta {
+  margin-left: 6px;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+}
+
+#confirmstruct-mvp-panel .cs-section-list {
+  display: grid;
+  gap: 6px;
+  max-height: 154px;
+  overflow: auto;
+  padding: 8px 14px 8px 8px;
+  border-radius: 0 0 calc(var(--cs-lg-radius-card) - 2px) calc(var(--cs-lg-radius-card) - 2px);
+  background-clip: padding-box;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 91, 124, 0.28) transparent;
+}
+
+#confirmstruct-mvp-panel .cs-section-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+#confirmstruct-mvp-panel .cs-section-list::-webkit-scrollbar-thumb {
+  border-radius: var(--cs-radius-pill);
+  background: rgba(71, 91, 124, 0.24);
+}
+
+#confirmstruct-mvp-panel .cs-section-item {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: var(--cs-lg-radius-control);
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+  overflow: hidden;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+#confirmstruct-mvp-panel .cs-section-item:hover {
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.36);
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-section-item summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+#confirmstruct-mvp-panel .cs-section-row-main {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: inherit;
+}
+
+#confirmstruct-mvp-panel summary::marker {
+  content: "";
+}
+
+#confirmstruct-mvp-panel .cs-section-item[open] summary {
+  border-radius: calc(var(--cs-lg-radius-control) - 1px) calc(var(--cs-lg-radius-control) - 1px) 0 0;
+}
+
+#confirmstruct-mvp-panel .cs-section-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-section-status {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: rgba(71, 84, 107, 0.78);
+  border-radius: var(--cs-lg-radius-inner);
+  background: rgba(255, 255, 255, 0.36);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-badge {
+  color: var(--cs-green);
+  background: var(--cs-green-soft);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-badge {
+  color: var(--cs-red);
+  background: var(--cs-red-soft);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-badge {
+  color: rgba(71, 84, 107, 0.74);
+  background: rgba(255, 255, 255, 0.44);
+}
+
+#confirmstruct-mvp-panel .cs-section-main {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+#confirmstruct-mvp-panel .cs-section-name {
+  min-width: 0;
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-sm);
+  font-weight: 680;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-section-meta {
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+}
+
+#confirmstruct-mvp-panel .cs-section-detail {
+  margin: 0 8px 8px 40px;
+  padding: 7px 8px;
+  color: var(--cs-text-soft);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: var(--cs-lg-radius-inner);
+  background: rgba(247, 250, 255, 0.24);
+  font-size: var(--cs-font-xs);
+  line-height: 1.5;
+}
+
+#confirmstruct-mvp-panel .cs-section-empty {
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  min-height: 64px;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-sm);
+}
+
+#confirmstruct-mvp-panel .cs-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: rgba(71, 91, 124, 0.54);
+  border-radius: var(--cs-lg-radius-inner);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+#confirmstruct-mvp-panel .cs-result-panel {
+  margin-bottom: var(--cs-gap-2);
+}
+
+#confirmstruct-mvp-panel .cs-result-panel.cs-empty {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-result-card {
+  padding: 10px;
+}
+
+#confirmstruct-mvp-panel .cs-result-head {
+  gap: var(--cs-gap-2);
+}
+
+#confirmstruct-mvp-panel .cs-result-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: var(--cs-green);
+  border-radius: var(--cs-lg-radius-inner);
+  background: var(--cs-green-soft);
+}
+
+#confirmstruct-mvp-panel .cs-result-card[data-cs-tone="warn"] .cs-result-icon {
+  color: var(--cs-amber);
+  background: var(--cs-amber-soft);
+}
+
+#confirmstruct-mvp-panel .cs-result-card[data-cs-tone="error"] .cs-result-icon {
+  color: var(--cs-red);
+  background: var(--cs-red-soft);
+}
+
+#confirmstruct-mvp-panel .cs-result-title {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-md);
+  font-weight: 730;
+}
+
+#confirmstruct-mvp-panel .cs-result-message {
+  margin-top: 2px;
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+}
+
+#confirmstruct-mvp-panel .cs-result-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: var(--cs-lg-radius-inner);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(246, 249, 252, 0.08)),
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.20), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.045);
+}
+
+#confirmstruct-mvp-panel .cs-result-counts span {
+  display: grid;
+  gap: 2px;
+  min-height: 40px;
+  padding: 7px;
+  color: var(--cs-text-soft);
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--cs-font-xs);
+  text-align: center;
+}
+
+#confirmstruct-mvp-panel .cs-result-counts span:last-child {
+  border-right: 0;
+}
+
+#confirmstruct-mvp-panel .cs-result-counts strong {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-lg);
+  line-height: 1;
+}
+
+#confirmstruct-mvp-panel .cs-result-error,
+#confirmstruct-mvp-panel .cs-result-failed {
+  margin-top: 7px;
+  padding: 7px 8px;
+  color: var(--cs-red);
+  border: 1px solid rgba(202, 74, 82, 0.12);
+  border-radius: var(--cs-lg-radius-inner);
+  background: var(--cs-red-soft);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}
+
+#confirmstruct-mvp-panel .cs-result-failed-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+#confirmstruct-mvp-panel .cs-result-failed {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--cs-gap-2);
+  margin-top: 0;
+}
+
+#confirmstruct-mvp-panel .cs-result-failed span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-panel .cs-details {
+  overflow: hidden;
+}
+
+#confirmstruct-mvp-panel .cs-details summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 8px 10px;
+  color: var(--cs-text);
+  font-size: var(--cs-font-sm);
+  font-weight: 680;
+  list-style: none;
+  cursor: pointer;
+}
+
+#confirmstruct-mvp-panel .cs-details summary::-webkit-details-marker {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-details-body {
+  display: grid;
+  gap: var(--cs-gap-2);
+  padding: 0 8px 8px;
+}
+
+#confirmstruct-mvp-panel .cs-detail-block {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: var(--cs-lg-radius-inner);
+  background: rgba(247, 250, 255, 0.24);
+}
+
+#confirmstruct-mvp-panel .cs-detail-title {
+  color: var(--cs-text-strong);
+  font-size: var(--cs-font-xs);
+  font-weight: 740;
+}
+
+#confirmstruct-mvp-panel .cs-detail-row {
+  justify-content: space-between;
+  gap: var(--cs-gap-2);
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+}
+
+#confirmstruct-mvp-panel .cs-detail-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#confirmstruct-mvp-panel .cs-detail-row span:first-child {
+  flex: 0 0 auto;
+  color: rgba(52, 64, 84, 0.7);
+}
+
+#confirmstruct-mvp-panel .cs-detail-row span:last-child {
+  text-align: right;
+}
+
+#confirmstruct-mvp-panel .cs-detail-row-error span:last-child {
+  color: var(--cs-red);
+}
+
+#confirmstruct-mvp-panel .cs-detail-empty {
+  color: var(--cs-text-soft);
+  font-size: var(--cs-font-xs);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel {
+  border-radius: var(--cs-lg-radius-panel);
+  border-color: rgba(255, 255, 255, 0.46);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(245, 250, 255, 0.25) 42%,
+      rgba(235, 244, 255, 0.16) 100%
+    ),
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.56), transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.10), transparent 44%);
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-panel))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-panel))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(255, 255, 255, 0.26) 30%,
+      rgba(15, 23, 42, 0.13) 72%,
+      rgba(255, 255, 255, 0.56)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%),
+      rgba(255, 255, 255, 0.42),
+      rgba(255, 255, 255, 0.12) 18%,
+      transparent 40%
+    ),
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.12) 46%, transparent 74%);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel:hover {
+  transform: translateZ(0);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel:focus-within {
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 30px 76px rgba(15, 23, 42, 0.20),
+    0 9px 24px rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.10);
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status {
+  border-radius: var(--cs-lg-radius-card);
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.54), rgba(248, 251, 255, 0.22) 56%, rgba(255, 255, 255, 0.14)),
+    radial-gradient(circle at var(--cs-lg-x, 18%) var(--cs-lg-y, 10%), rgba(255, 255, 255, 0.50), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.10), transparent 44%);
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    inset 0 0 22px rgba(255, 255, 255, 0.16);
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status:hover,
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status:active {
+  transform: none;
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status::after {
+  background:
+    radial-gradient(
+      circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%),
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 255, 255, 0.10) 18%,
+      transparent 38%
+    ),
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.10) 46%, transparent 74%);
+  opacity: 0.58;
+}
+
+#confirmstruct-mvp-panel .cs-status-card .cs-progress-ring {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.16)),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.70), transparent 38%),
+    linear-gradient(135deg, rgba(91, 109, 137, 0.16), rgba(91, 109, 137, 0.07));
+  box-shadow:
+    0 9px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.10),
+    inset 0 0 16px rgba(255, 255, 255, 0.18);
+}
+
+#confirmstruct-mvp-panel .cs-status-card .cs-progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+#confirmstruct-mvp-panel .cs-status-card .cs-progress-ring span,
+#confirmstruct-mvp-panel .cs-status-card .cs-progress-ring .cs-icon {
+  position: relative;
+  z-index: 1;
+}
+
+#confirmstruct-mvp-panel .cs-status-card .cs-progress-ring .cs-icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.9;
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="warn"] .cs-progress-ring {
+  color: #b87511;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 250, 238, 0.18)),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.72), transparent 38%),
+    linear-gradient(135deg, rgba(255, 159, 10, 0.28), rgba(255, 214, 10, 0.12));
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="success"] .cs-progress-ring {
+  color: var(--cs-green);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(240, 255, 246, 0.18)),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.72), transparent 38%),
+    linear-gradient(135deg, rgba(52, 199, 89, 0.26), rgba(52, 199, 89, 0.10));
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="error"] .cs-progress-ring {
+  color: var(--cs-red);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 242, 242, 0.18)),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.72), transparent 38%),
+    linear-gradient(135deg, rgba(255, 69, 58, 0.26), rgba(255, 69, 58, 0.10));
+}
+
+#confirmstruct-mvp-panel .cs-status-label {
+  color: rgba(8, 15, 28, 0.96);
+}
+
+#confirmstruct-mvp-panel .cs-status-text {
+  color: rgba(43, 56, 78, 0.72);
+}
+
+#confirmstruct-mvp-panel .cs-brand-mark:focus-visible,
+#confirmstruct-mvp-panel .cs-btn:focus-visible,
+#confirmstruct-mvp-panel .cs-disclosure summary:focus-visible,
+#confirmstruct-mvp-panel .cs-details summary:focus-visible,
+#confirmstruct-mvp-panel .cs-section-item summary:focus-visible,
+#confirmstruct-mvp-toggle:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.72),
+    0 0 0 5px rgba(71, 84, 107, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary {
+  color: rgba(17, 30, 50, 0.90);
+  border-color: rgba(255, 255, 255, 0.62);
+  border-radius: var(--cs-lg-radius-control);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(246, 249, 252, 0.28) 58%, rgba(255, 255, 255, 0.18));
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.10),
+    inset 0 0 18px rgba(255, 255, 255, 0.16);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary::after {
+  opacity: 0;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:disabled {
+  opacity: 1;
+  color: rgba(29, 55, 94, 0.78);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.50);
+  background: linear-gradient(145deg, rgba(245, 248, 252, 0.48), rgba(238, 242, 247, 0.24));
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.70),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    inset 0 0 18px rgba(255, 255, 255, 0.16);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.006);
+  color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(255, 255, 255, 0.74);
+  background:
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.24), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(71, 85, 105, 0.18));
+  box-shadow:
+    0 18px 34px rgba(3, 7, 18, 0.18),
+    0 7px 18px rgba(15, 23, 42, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.18),
+    inset 0 0 24px rgba(255, 255, 255, 0.24);
+  text-shadow: 0 1px 2px rgba(0, 36, 104, 0.32);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled)::after {
+  opacity: 0.38;
+}
+
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control,
+#confirmstruct-mvp-panel .cs-brand-mark,
+#confirmstruct-mvp-panel .cs-icon-btn {
+  border-radius: var(--cs-lg-radius-control);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.10)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.20), transparent 36%);
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(1.04)
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(1.04)
+    contrast(var(--cs-lg-contrast));
+}
+
+#confirmstruct-mvp-panel .cs-lg-badge {
+  border-color: rgba(255, 255, 255, 0.52);
+  border-radius: var(--cs-lg-radius-pill);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.18)),
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.26), transparent 42%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%) brightness(1.06);
+  backdrop-filter: blur(12px) saturate(170%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    0 5px 12px rgba(15, 23, 42, 0.06);
+}
+
+#confirmstruct-mvp-panel .cs-lg-badge.cs-pill-warn {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.18)),
+    linear-gradient(90deg, rgba(255, 159, 10, 0.22), rgba(255, 214, 10, 0.10));
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-section-panel.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-result-card.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-overview-card.cs-lg-surface {
+  border-color: rgba(255, 255, 255, 0.42);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(246, 249, 252, 0.12) 58%, rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.24), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.08), transparent 42%);
+  -webkit-backdrop-filter:
+    blur(13px)
+    saturate(150%)
+    brightness(1.05)
+    contrast(1.03);
+  backdrop-filter:
+    blur(13px)
+    saturate(150%)
+    brightness(1.05)
+    contrast(1.03);
+  box-shadow:
+    0 9px 22px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    inset 0 0 18px rgba(255, 255, 255, 0.10);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface {
+  min-height: 30px;
+  padding: 6px 14px 13px;
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step-label {
+  display: none;
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step[data-cs-step-status="active"] .cs-step-label {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  display: block;
+  width: max-content;
+  max-width: 72px;
+  color: rgba(71, 84, 107, 0.82);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface[open],
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface[open] {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(246, 249, 252, 0.15) 58%, rgba(255, 255, 255, 0.10)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.28), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.09), transparent 42%);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary,
+#confirmstruct-mvp-panel .cs-details summary {
+  position: relative;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary::after,
+#confirmstruct-mvp-panel .cs-details summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 1.6px solid rgba(54, 78, 116, 0.58);
+  border-bottom: 1.6px solid rgba(54, 78, 116, 0.58);
+  transform: rotate(45deg);
+  transition:
+    transform var(--cs-lg-motion),
+    border-color var(--cs-lg-motion);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure[open] summary::after,
+#confirmstruct-mvp-panel .cs-details[open] summary::after {
+  border-color: rgba(71, 84, 107, 0.76);
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure[open] summary,
+#confirmstruct-mvp-panel .cs-details[open] summary {
+  color: rgba(13, 27, 48, 0.92);
+}
+
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row,
+#confirmstruct-mvp-panel .cs-detail-block.cs-lg-surface-row {
+  border-color: rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(246, 251, 255, 0.09)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.18), transparent 38%);
+  -webkit-backdrop-filter:
+    blur(9px)
+    saturate(135%)
+    brightness(1.03)
+    contrast(1.02);
+  backdrop-filter:
+    blur(9px)
+    saturate(135%)
+    brightness(1.03)
+    contrast(1.02);
+}
+
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row:hover {
+  border-color: rgba(255, 255, 255, 0.60);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.30), rgba(246, 251, 255, 0.13)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.22), transparent 38%);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary > span:first-child,
+#confirmstruct-mvp-panel .cs-details summary > span:first-child,
+#confirmstruct-mvp-panel .cs-section-detail {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(245, 250, 255, 0.08)),
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.22), transparent 42%);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.045);
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher {
+  border-radius: var(--cs-lg-radius-pill);
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(235, 244, 255, 0.24)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.52), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.12), transparent 42%);
+  -webkit-backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+  backdrop-filter:
+    blur(var(--cs-lg-blur-control))
+    saturate(var(--cs-lg-saturate))
+    brightness(var(--cs-lg-brightness))
+    contrast(var(--cs-lg-contrast));
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover {
+  transform: translateY(-1px) scale(1.018);
+}
+
+.cs-tooltip.cs-lg-tooltip {
+  color: rgba(15, 23, 42, 0.92);
+  border-radius: 13px;
+  border-color: rgba(255, 255, 255, 0.62);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(245, 250, 255, 0.28)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.46), transparent 36%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.06);
+  backdrop-filter: blur(14px) saturate(170%) brightness(1.06);
+}
+
+.cs-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 260px;
+  padding: 8px 10px;
+  color: rgba(18, 25, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  background: rgba(250, 252, 255, 0.86);
+  box-shadow: 0 14px 32px rgba(38, 51, 77, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: opacity 120ms ease 20ms, transform 120ms ease 20ms;
+}
+
+.cs-tooltip.cs-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cs-tooltip.cs-lg-tooltip {
+  color: rgba(15, 23, 42, 0.92);
+  border-color: rgba(255, 255, 255, 0.62);
+  border-radius: 13px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(245, 250, 255, 0.28)),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.46), transparent 36%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.06);
+  backdrop-filter: blur(14px) saturate(170%) brightness(1.06);
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    inset 0 0 18px rgba(255, 255, 255, 0.16);
+}
+
+/* Dock-like glass material: deep single-piece capsule shell. */
+#confirmstruct-mvp-panel {
+  --cs-text-strong: rgba(248, 250, 252, 0.96);
+  --cs-text: rgba(226, 232, 240, 0.86);
+  --cs-text-soft: rgba(203, 213, 225, 0.66);
+  --cs-line: rgba(255, 255, 255, 0.14);
+  --cs-line-soft: rgba(255, 255, 255, 0.08);
+  --cs-glass-strong: rgba(74, 85, 104, 0.20);
+  --cs-glass-card: rgba(72, 84, 102, 0.14);
+  --cs-glass-soft: rgba(72, 84, 102, 0.08);
+  color: var(--cs-text);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel {
+  border-color: rgba(255, 255, 255, 0.26);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 12%, rgba(255, 255, 255, 0.015) 26%),
+    linear-gradient(145deg, rgba(104, 118, 139, 0.34) 0%, rgba(68, 80, 99, 0.30) 42%, rgba(30, 39, 54, 0.38) 100%),
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.34), transparent 30%),
+    radial-gradient(circle at 100% 100%, rgba(3, 7, 18, 0.26), transparent 48%);
+  -webkit-backdrop-filter: blur(13px) saturate(168%) brightness(0.94) contrast(1.12);
+  backdrop-filter: blur(13px) saturate(168%) brightness(0.94) contrast(1.12);
+  box-shadow:
+    0 42px 100px rgba(3, 7, 18, 0.42),
+    0 18px 38px rgba(15, 23, 42, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    inset 0 16px 28px rgba(255, 255, 255, 0.10),
+    inset 0 -26px 38px rgba(3, 7, 18, 0.30),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.50);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel::before {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.86),
+      rgba(255, 255, 255, 0.22) 26%,
+      rgba(3, 7, 18, 0.28) 72%,
+      rgba(255, 255, 255, 0.34)
+    );
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.16) 7%, transparent 22%),
+    radial-gradient(
+      ellipse at var(--cs-lg-x, 24%) 4%,
+      rgba(255, 255, 255, 0.30),
+      rgba(255, 255, 255, 0.12) 18%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%),
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.04) 18%,
+      transparent 42%
+    ),
+    linear-gradient(0deg, rgba(3, 7, 18, 0.22) 0%, transparent 26%);
+  mix-blend-mode: screen;
+  opacity: 0.86;
+}
+
+#confirmstruct-mvp-panel .cs-panel-glow {
+  inset: 2px;
+  border-radius: calc(var(--cs-lg-radius-panel) - 2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.34);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel:focus-within {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 46px 108px rgba(3, 7, 18, 0.44),
+    0 20px 42px rgba(15, 23, 42, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 16px 30px rgba(255, 255, 255, 0.11),
+    inset 0 -28px 42px rgba(3, 7, 18, 0.32),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.52);
+}
+
+#confirmstruct-mvp-panel .cs-brand-name,
+#confirmstruct-mvp-panel .cs-status-label,
+#confirmstruct-mvp-panel .cs-panel-section-title,
+#confirmstruct-mvp-panel .cs-overview-bank,
+#confirmstruct-mvp-panel .cs-section-name,
+#confirmstruct-mvp-panel .cs-result-title,
+#confirmstruct-mvp-panel .cs-detail-title,
+#confirmstruct-mvp-panel .cs-overview-metrics strong,
+#confirmstruct-mvp-panel .cs-result-counts strong,
+#confirmstruct-mvp-panel .cs-summary-value {
+  color: rgba(248, 250, 252, 0.96);
+}
+
+#confirmstruct-mvp-panel .cs-brand-version,
+#confirmstruct-mvp-panel .cs-status-text,
+#confirmstruct-mvp-panel .cs-overview-file,
+#confirmstruct-mvp-panel .cs-panel-section-meta,
+#confirmstruct-mvp-panel .cs-section-meta,
+#confirmstruct-mvp-panel .cs-result-message,
+#confirmstruct-mvp-panel .cs-detail-row,
+#confirmstruct-mvp-panel .cs-detail-row span:first-child,
+#confirmstruct-mvp-panel .cs-detail-empty,
+#confirmstruct-mvp-panel .cs-disclosure-hint,
+#confirmstruct-mvp-panel .cs-mini-badge,
+#confirmstruct-mvp-panel .cs-section-badge {
+  color: rgba(203, 213, 225, 0.70);
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-section-panel.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-result-card.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-overview-card.cs-lg-surface {
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.018) 45%, rgba(3, 7, 18, 0.08)),
+    linear-gradient(145deg, rgba(86, 99, 121, 0.18), rgba(35, 45, 61, 0.14));
+  -webkit-backdrop-filter: blur(9px) saturate(145%) brightness(0.95) contrast(1.08);
+  backdrop-filter: blur(9px) saturate(145%) brightness(0.95) contrast(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.24),
+    inset 0 -12px 20px rgba(3, 7, 18, 0.08);
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status::after,
+#confirmstruct-mvp-panel .cs-lg-surface::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 28%),
+    radial-gradient(circle at var(--cs-lg-x, 24%) var(--cs-lg-y, 12%), rgba(255, 255, 255, 0.10), transparent 36%);
+  opacity: 0.44;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface[open],
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface[open] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 44%, rgba(3, 7, 18, 0.10)),
+    linear-gradient(145deg, rgba(95, 110, 132, 0.20), rgba(35, 45, 61, 0.16));
+}
+
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row,
+#confirmstruct-mvp-panel .cs-detail-block.cs-lg-surface-row {
+  border-color: rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018) 50%, rgba(3, 7, 18, 0.08)),
+    rgba(43, 54, 72, 0.12);
+  -webkit-backdrop-filter: blur(6px) saturate(132%) brightness(0.96) contrast(1.06);
+  backdrop-filter: blur(6px) saturate(132%) brightness(0.96) contrast(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.18);
+}
+
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row:hover {
+  border-color: rgba(255, 255, 255, 0.20);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.028) 50%, rgba(3, 7, 18, 0.08)),
+    rgba(52, 64, 84, 0.16);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure summary > span:first-child,
+#confirmstruct-mvp-panel .cs-details summary > span:first-child,
+#confirmstruct-mvp-panel .cs-section-detail,
+#confirmstruct-mvp-panel .cs-overview-metrics,
+#confirmstruct-mvp-panel .cs-result-counts,
+#confirmstruct-mvp-panel .cs-secondary-actions {
+  border-color: rgba(255, 255, 255, 0.10);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018)),
+    rgba(30, 41, 59, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.18);
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics span,
+#confirmstruct-mvp-panel .cs-result-counts span,
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary {
+  color: rgba(248, 250, 252, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 46%, rgba(3, 7, 18, 0.12)),
+    rgba(58, 70, 90, 0.18);
+  -webkit-backdrop-filter: blur(7px) saturate(142%) brightness(0.96) contrast(1.08);
+  backdrop-filter: blur(7px) saturate(142%) brightness(0.96) contrast(1.08);
+  box-shadow:
+    0 10px 24px rgba(3, 7, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.32),
+    inset 0 -10px 16px rgba(3, 7, 18, 0.10);
+  text-shadow: 0 1px 1px rgba(3, 7, 18, 0.38);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary::after {
+  opacity: 0;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.98);
+  border-color: rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.045) 44%, rgba(3, 7, 18, 0.13)),
+    rgba(82, 105, 137, 0.22);
+  box-shadow:
+    0 14px 30px rgba(3, 7, 18, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.34),
+    inset 0 -12px 18px rgba(3, 7, 18, 0.12);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled)::after {
+  opacity: 0.22;
+}
+
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control,
+#confirmstruct-mvp-panel .cs-brand-mark,
+#confirmstruct-mvp-panel .cs-icon-btn {
+  color: rgba(226, 232, 240, 0.84);
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)),
+    rgba(30, 41, 59, 0.14);
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-brand-mark:hover {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035)),
+    rgba(71, 85, 105, 0.18);
+}
+
+#confirmstruct-mvp-panel .cs-pill,
+#confirmstruct-mvp-panel .cs-mini-badge,
+#confirmstruct-mvp-panel .cs-section-badge,
+#confirmstruct-mvp-panel .cs-lg-badge {
+  color: rgba(226, 232, 240, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)),
+    rgba(30, 41, 59, 0.16);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="warn"] .cs-progress-ring,
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="success"] .cs-progress-ring,
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="error"] .cs-progress-ring {
+  box-shadow:
+    0 10px 20px rgba(3, 7, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.30);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-badge {
+  color: rgba(134, 239, 172, 0.94);
+  background: rgba(22, 101, 52, 0.20);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-badge {
+  color: rgba(252, 165, 165, 0.96);
+  background: rgba(127, 29, 29, 0.22);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-badge {
+  color: rgba(203, 213, 225, 0.72);
+  background: rgba(30, 41, 59, 0.22);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure[open] summary,
+#confirmstruct-mvp-panel .cs-details[open] summary {
+  color: rgba(248, 250, 252, 0.94);
+}
+
+.cs-tooltip.cs-lg-tooltip {
+  color: rgba(248, 250, 252, 0.92);
+  border-color: rgba(255, 255, 255, 0.20);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+    rgba(30, 41, 59, 0.56);
+  -webkit-backdrop-filter: blur(10px) saturate(145%) brightness(0.94) contrast(1.08);
+  backdrop-filter: blur(10px) saturate(145%) brightness(0.94) contrast(1.08);
+  box-shadow:
+    0 18px 42px rgba(3, 7, 18, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(3, 7, 18, 0.30);
+}
+
+/* Kami paper task card: warm surface, ink-blue focus, minimal shadow. */
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-toggle,
+.cs-tooltip {
+  --cs-kami-paper: #f5f4ed;
+  --cs-kami-card: #faf9f5;
+  --cs-kami-sand: #e8e6dc;
+  --cs-kami-sand-2: #dedbd0;
+  --cs-kami-ink: #1B365D;
+  --cs-kami-text: #1f2933;
+  --cs-kami-muted: #697386;
+  --cs-kami-line: rgba(27, 54, 93, 0.12);
+  --cs-kami-line-strong: rgba(27, 54, 93, 0.20);
+  --cs-kami-amber: #9b6a2d;
+  --cs-kami-amber-soft: #f1e4cf;
+  --cs-kami-brown: #7b5a33;
+  --cs-kami-brown-soft: rgba(123, 90, 51, 0.16);
+  --cs-kami-red: #9f4f4b;
+  --cs-kami-red-soft: #f0dcd8;
+  --cs-kami-green: #3c7355;
+  --cs-kami-green-soft: #dce8dd;
+  --cs-kami-bar-height: 42px;
+  --cs-kami-bar-radius: 19px;
+  --cs-radius-panel: 24px;
+  --cs-radius-card: 18px;
+  --cs-radius-control: 14px;
+  --cs-text-strong: var(--cs-kami-text);
+  --cs-text: rgba(31, 41, 51, 0.86);
+  --cs-text-soft: var(--cs-kami-muted);
+  --cs-line: var(--cs-kami-line);
+  --cs-line-soft: rgba(27, 54, 93, 0.08);
+  --cs-blue: var(--cs-kami-ink);
+  --cs-blue-soft: rgba(27, 54, 93, 0.10);
+  --cs-green: var(--cs-kami-green);
+  --cs-green-soft: var(--cs-kami-green-soft);
+  --cs-amber: var(--cs-kami-amber);
+  --cs-amber-soft: var(--cs-kami-amber-soft);
+  --cs-red: var(--cs-kami-red);
+  --cs-red-soft: var(--cs-kami-red-soft);
+  --cs-shadow-panel: 0 18px 44px rgba(63, 57, 43, 0.14), 0 3px 10px rgba(63, 57, 43, 0.08);
+  --cs-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.72), 0 8px 18px rgba(63, 57, 43, 0.055);
+  --cs-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+#confirmstruct-mvp-panel {
+  width: min(336px, calc(100vw - 24px));
+  color: var(--cs-kami-text);
+  border: 1px solid rgba(27, 54, 93, 0.12);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(250, 249, 245, 0.96)),
+    var(--cs-kami-card);
+  background-color: var(--cs-kami-card);
+  box-shadow: var(--cs-shadow-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel {
+  border-radius: var(--cs-radius-panel);
+  border-color: rgba(27, 54, 93, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(250, 249, 245, 0.98)),
+    var(--cs-kami-card);
+  background-color: var(--cs-kami-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--cs-shadow-panel);
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel::before,
+#confirmstruct-mvp-panel.cs-lg-panel::after,
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status::after,
+#confirmstruct-mvp-panel .cs-lg-surface::before,
+#confirmstruct-mvp-panel .cs-lg-surface::after,
+#confirmstruct-mvp-panel .cs-lg-surface-row::before,
+#confirmstruct-mvp-panel .cs-lg-surface-row::after,
+#confirmstruct-mvp-panel .cs-lg-surface-inline::before,
+#confirmstruct-mvp-panel .cs-lg-surface-inline::after {
+  display: none;
+}
+
+#confirmstruct-mvp-panel.cs-lg-panel:hover,
+#confirmstruct-mvp-panel.cs-lg-panel:focus-within {
+  border-color: rgba(27, 54, 93, 0.16);
+  box-shadow: var(--cs-shadow-panel);
+  transform: none;
+}
+
+#confirmstruct-mvp-panel .cs-panel-glow {
+  inset: 1px;
+  border-radius: 23px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+#confirmstruct-mvp-panel .cs-header-bar {
+  min-height: 48px;
+  padding: 11px 12px 8px;
+}
+
+#confirmstruct-mvp-panel .cs-panel-scroll {
+  max-height: calc(100vh - 80px);
+  padding: 0 12px 12px;
+}
+
+#confirmstruct-mvp-panel .cs-brand-mark,
+#confirmstruct-mvp-panel .cs-icon-btn {
+  color: var(--cs-kami-ink);
+  border-color: rgba(27, 54, 93, 0.12);
+  background: var(--cs-kami-paper);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+#confirmstruct-mvp-panel .cs-brand-mark:hover,
+#confirmstruct-mvp-panel .cs-icon-btn:hover,
+#confirmstruct-mvp-panel .cs-icon-btn.cs-active {
+  color: var(--cs-kami-ink);
+  border-color: rgba(27, 54, 93, 0.20);
+  background: #fffdfa;
+  transform: translateY(-1px);
+}
+
+#confirmstruct-mvp-panel .cs-brand-name,
+#confirmstruct-mvp-panel .cs-status-label,
+#confirmstruct-mvp-panel .cs-panel-section-title,
+#confirmstruct-mvp-panel .cs-overview-bank,
+#confirmstruct-mvp-panel .cs-section-name,
+#confirmstruct-mvp-panel .cs-result-title,
+#confirmstruct-mvp-panel .cs-detail-title,
+#confirmstruct-mvp-panel .cs-overview-metrics strong,
+#confirmstruct-mvp-panel .cs-result-counts strong,
+#confirmstruct-mvp-panel .cs-summary-value {
+  color: var(--cs-kami-text);
+}
+
+#confirmstruct-mvp-panel .cs-brand-name,
+#confirmstruct-mvp-panel .cs-status-label,
+#confirmstruct-mvp-panel .cs-overview-bank,
+#confirmstruct-mvp-panel .cs-panel-section-title,
+#confirmstruct-mvp-panel .cs-result-title {
+  font-family: Songti SC, STSong, Noto Serif CJK SC, serif;
+  font-weight: 600;
+}
+
+#confirmstruct-mvp-panel .cs-brand-name {
+  font-size: 14px;
+}
+
+#confirmstruct-mvp-panel .cs-brand-version,
+#confirmstruct-mvp-panel .cs-status-text,
+#confirmstruct-mvp-panel .cs-overview-file,
+#confirmstruct-mvp-panel .cs-panel-section-meta,
+#confirmstruct-mvp-panel .cs-section-meta,
+#confirmstruct-mvp-panel .cs-result-message,
+#confirmstruct-mvp-panel .cs-detail-row,
+#confirmstruct-mvp-panel .cs-detail-row span:first-child,
+#confirmstruct-mvp-panel .cs-detail-empty,
+#confirmstruct-mvp-panel .cs-disclosure-hint,
+#confirmstruct-mvp-panel .cs-mini-badge,
+#confirmstruct-mvp-panel .cs-section-badge {
+  color: var(--cs-kami-muted);
+}
+
+#confirmstruct-mvp-panel .cs-status-card.cs-lg-status,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-section-panel.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-result-card.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-overview-card.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row,
+#confirmstruct-mvp-panel .cs-detail-block.cs-lg-surface-row {
+  border-color: var(--cs-kami-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(245, 244, 237, 0.40)),
+    var(--cs-kami-paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--cs-shadow-card);
+}
+
+#confirmstruct-mvp-panel .cs-status-card {
+  min-height: 58px;
+  margin-bottom: 8px;
+}
+
+#confirmstruct-mvp-panel .cs-status-label {
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+#confirmstruct-mvp-panel .cs-progress-ring {
+  color: var(--cs-kami-amber);
+  background:
+    radial-gradient(circle, #fbfaf6 0 55%, transparent 57%),
+    conic-gradient(currentColor 0 76%, rgba(27, 54, 93, 0.10) 76% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 10px rgba(63, 57, 43, 0.08);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="success"] .cs-progress-ring {
+  color: var(--cs-kami-green);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="warn"] .cs-progress-ring {
+  color: var(--cs-kami-amber);
+}
+
+#confirmstruct-mvp-panel .cs-status-card[data-cs-tone="error"] .cs-progress-ring {
+  color: var(--cs-kami-red);
+}
+
+#confirmstruct-mvp-panel .cs-pill,
+#confirmstruct-mvp-panel .cs-mini-badge,
+#confirmstruct-mvp-panel .cs-section-badge,
+#confirmstruct-mvp-panel .cs-lg-badge {
+  color: var(--cs-kami-ink);
+  border-color: rgba(27, 54, 93, 0.13);
+  background: rgba(232, 230, 220, 0.72);
+  font-weight: 600;
+}
+
+#confirmstruct-mvp-panel .cs-pill-warn,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="failed"] .cs-section-badge {
+  color: var(--cs-kami-red);
+  background: var(--cs-kami-red-soft);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="ready"] .cs-section-badge {
+  color: var(--cs-kami-green);
+  background: var(--cs-kami-green-soft);
+}
+
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-status,
+#confirmstruct-mvp-panel .cs-section-item[data-cs-section-status="skipped"] .cs-section-badge {
+  color: var(--cs-kami-muted);
+  background: var(--cs-kami-sand);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface {
+  --cs-step-rail-y: 50%;
+  --cs-step-dot-size: 9px;
+  --cs-step-edge: calc(var(--cs-kami-bar-radius) + 12px);
+  --cs-step-segment: calc((100% - (var(--cs-step-edge) * 2)) / 4);
+  --cs-step-pending: #d4cbbc;
+  min-height: var(--cs-kami-bar-height);
+  height: var(--cs-kami-bar-height);
+  margin: 0 0 8px;
+  align-items: center;
+  padding: 0;
+  border-color: rgba(123, 90, 51, 0.18);
+  border-radius: var(--cs-kami-bar-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(232, 230, 220, 0.44) 58%, rgba(214, 207, 194, 0.36)),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.58), transparent 62%);
+  box-shadow:
+    0 5px 14px rgba(64, 48, 32, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(87, 64, 38, 0.10),
+    inset 0 0 12px rgba(255, 255, 255, 0.18);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--cs-step-segment);
+  min-height: 0;
+  overflow: visible;
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:nth-child(1) {
+  left: var(--cs-step-edge);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:nth-child(2) {
+  left: calc(var(--cs-step-edge) + var(--cs-step-segment));
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:nth-child(3) {
+  left: calc(var(--cs-step-edge) + (var(--cs-step-segment) * 2));
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:nth-child(4) {
+  left: calc(var(--cs-step-edge) + (var(--cs-step-segment) * 3));
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:nth-child(5) {
+  left: calc(100% - var(--cs-step-edge));
+  width: var(--cs-step-segment);
+}
+
+#confirmstruct-mvp-panel .cs-step-hitbox {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -50%;
+  z-index: 4;
+  width: 100%;
+  cursor: default;
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:first-child .cs-step-hitbox {
+  left: calc(var(--cs-step-edge) * -1);
+  width: calc(var(--cs-step-edge) + 50%);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:last-child .cs-step-hitbox {
+  left: -50%;
+  width: calc(50% + var(--cs-step-edge));
+}
+
+#confirmstruct-mvp-panel .cs-step-dot {
+  position: absolute;
+  z-index: 2;
+  top: var(--cs-step-rail-y);
+  left: 0;
+  width: var(--cs-step-dot-size);
+  height: var(--cs-step-dot-size);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  background: var(--cs-step-pending);
+  animation: none !important;
+  box-shadow:
+    0 1px 2px rgba(64, 48, 32, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transform: translate(-50%, -50%);
+}
+
+#confirmstruct-mvp-panel .cs-step-line {
+  z-index: 1;
+  top: var(--cs-step-rail-y);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--cs-step-pending);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 1px 0 rgba(94, 67, 37, 0.08);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="done"] .cs-step-dot {
+  background: var(--cs-kami-brown);
+  box-shadow:
+    0 1px 3px rgba(64, 48, 32, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  animation: none !important;
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="done"] .cs-step-line {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent),
+    rgba(123, 90, 51, 0.22);
+}
+
+#confirmstruct-mvp-panel .cs-step[data-cs-step-status="active"] .cs-step-dot {
+  background: var(--cs-kami-ink);
+  box-shadow:
+    0 0 12px rgba(27, 54, 93, 0.18),
+    0 2px 4px rgba(27, 54, 93, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  animation: none !important;
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step-label,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step[data-cs-step-status="active"] .cs-step-label {
+  position: absolute;
+  z-index: 3;
+  top: calc(50% + 9px);
+  left: 0;
+  display: none;
+  width: max-content;
+  max-width: 78px;
+  color: rgba(27, 54, 93, 0.76);
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: translateX(-50%);
+}
+
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step-dot:hover + .cs-step-label,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step-dot:focus-visible + .cs-step-label,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step-hitbox:hover ~ .cs-step-label,
+#confirmstruct-mvp-panel .cs-stepper.cs-lg-surface .cs-step:focus-within .cs-step-label {
+  display: block;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary {
+  height: var(--cs-kami-bar-height);
+  color: #fffdfa;
+  border-color: var(--cs-kami-ink);
+  border-radius: var(--cs-kami-bar-radius);
+  background: var(--cs-kami-ink);
+  background-color: var(--cs-kami-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.10),
+    0 8px 18px rgba(27, 54, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-shadow: none;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary::after {
+  opacity: 0;
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled) {
+  color: #fffdfa;
+  border-color: var(--cs-kami-ink);
+  background: #24476f;
+  box-shadow:
+    0 0 18px rgba(27, 54, 93, 0.16),
+    0 10px 22px rgba(27, 54, 93, 0.20);
+}
+
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control,
+#confirmstruct-mvp-panel .cs-secondary-actions {
+  color: var(--cs-kami-text);
+  border-color: var(--cs-kami-line);
+  border-radius: var(--cs-kami-bar-radius);
+  background: var(--cs-kami-sand);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54);
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions {
+  height: var(--cs-kami-bar-height);
+  min-height: var(--cs-kami-bar-height);
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn {
+  height: 100%;
+}
+
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control:hover:not(:disabled) {
+  color: var(--cs-kami-ink);
+  background: #f0eee5;
+}
+
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface[open],
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface[open] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(245, 244, 237, 0.44)),
+    var(--cs-kami-paper);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure.cs-lg-surface,
+#confirmstruct-mvp-panel .cs-details.cs-lg-surface {
+  min-height: var(--cs-kami-bar-height);
+  border-radius: var(--cs-kami-bar-radius);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure > summary,
+#confirmstruct-mvp-panel .cs-details > summary {
+  min-height: var(--cs-kami-bar-height);
+  height: var(--cs-kami-bar-height);
+  padding: 0 14px;
+  border-radius: var(--cs-kami-bar-radius);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure[open] summary,
+#confirmstruct-mvp-panel .cs-details[open] summary {
+  color: var(--cs-kami-ink);
+}
+
+#confirmstruct-mvp-panel .cs-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--cs-kami-bar-height);
+  height: var(--cs-kami-bar-height);
+  padding: 0 14px;
+  color: var(--cs-text);
+  font-size: var(--cs-font-sm);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#confirmstruct-mvp-panel .cs-details summary > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+#confirmstruct-mvp-panel .cs-details.cs-disclosure {
+  margin-bottom: var(--cs-gap-2);
+  border-radius: var(--cs-kami-bar-radius);
+}
+
+#confirmstruct-mvp-panel .cs-details.cs-disclosure summary > span:first-child {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+}
+
+#confirmstruct-mvp-panel .cs-section-row-main {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  padding: 7px 8px;
+}
+
+#confirmstruct-mvp-panel .cs-section-panel .cs-section-list {
+  border-radius: calc(var(--cs-radius-card) - 2px);
+}
+
+#confirmstruct-mvp-panel .cs-section-item {
+  cursor: default;
+}
+
+#confirmstruct-mvp-panel .cs-section-detail {
+  margin: 2px 8px 8px 40px;
+  padding: 0;
+  color: rgba(105, 115, 134, 0.82);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#confirmstruct-mvp-panel .cs-overview-metrics,
+#confirmstruct-mvp-panel .cs-result-counts {
+  border-color: rgba(27, 54, 93, 0.10);
+  background: rgba(250, 249, 245, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+.cs-tooltip.cs-lg-tooltip {
+  color: #fffdfa;
+  border-color: rgba(27, 54, 93, 0.18);
+  background: rgba(27, 54, 93, 0.94);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 24px rgba(27, 54, 93, 0.22);
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher,
+#confirmstruct-mvp-toggle {
+  display: inline-flex;
+  align-items: center;
+  width: min(336px, calc(100vw - 24px));
+  min-width: 0;
+  height: 58px;
+  padding: 0 16px;
+  gap: 10px;
+  color: var(--cs-kami-text);
+  border-color: rgba(27, 54, 93, 0.12);
+  border-radius: var(--cs-radius-panel);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(250, 249, 245, 0.94)),
+    var(--cs-kami-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 14px 34px rgba(63, 57, 43, 0.14);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-mark {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(27, 54, 93, 0.12);
+  border-radius: var(--cs-radius-control);
+  color: var(--cs-kami-ink);
+  background: var(--cs-kami-paper);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--cs-kami-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Songti SC, STSong, Noto Serif CJK SC, serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover,
+#confirmstruct-mvp-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(27, 54, 93, 0.18);
+  box-shadow: 0 18px 38px rgba(63, 57, 43, 0.16);
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:active,
+#confirmstruct-mvp-toggle:active,
+#confirmstruct-mvp-toggle.cs-dragging {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Unified interaction language: hover is light only, active is physical press. */
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-toggle {
+  --cs-interaction-glow:
+    0 0 18px rgba(27, 54, 93, 0.12),
+    0 10px 22px rgba(63, 57, 43, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  --cs-interaction-glow-strong:
+    0 0 22px rgba(27, 54, 93, 0.18),
+    0 12px 26px rgba(27, 54, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --cs-interaction-press:
+    0 3px 10px rgba(63, 57, 43, 0.10),
+    inset 0 2px 4px rgba(15, 23, 42, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.34);
+}
+
+#confirmstruct-mvp-panel .cs-lg-glass:hover,
+#confirmstruct-mvp-panel.cs-lg-panel:hover,
+#confirmstruct-mvp-panel .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-brand-mark:hover,
+#confirmstruct-mvp-panel .cs-icon-btn:hover,
+#confirmstruct-mvp-panel .cs-summary-card:hover,
+#confirmstruct-mvp-panel .cs-section-item:hover,
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row:hover,
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover,
+#confirmstruct-mvp-toggle:hover {
+  transform: none;
+}
+
+#confirmstruct-mvp-panel .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-secondary-actions .cs-btn:hover:not(:disabled),
+#confirmstruct-mvp-panel .cs-brand-mark:hover,
+#confirmstruct-mvp-panel .cs-icon-btn:hover,
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover,
+#confirmstruct-mvp-toggle:hover {
+  border-color: rgba(27, 54, 93, 0.20);
+  box-shadow: var(--cs-interaction-glow);
+  filter: brightness(1.018);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:hover:not(:disabled) {
+  color: #fffdfa;
+  border-color: var(--cs-kami-ink);
+  background: #24476f;
+  box-shadow: var(--cs-interaction-glow-strong);
+  filter: brightness(1.02);
+}
+
+#confirmstruct-mvp-panel .cs-summary-card:hover,
+#confirmstruct-mvp-panel .cs-section-item:hover,
+#confirmstruct-mvp-panel .cs-section-item.cs-lg-surface-row:hover {
+  border-color: rgba(27, 54, 93, 0.16);
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.055),
+    0 8px 18px rgba(63, 57, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  filter: brightness(1.012);
+}
+
+#confirmstruct-mvp-panel .cs-btn:active:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:active:not(:disabled),
+#confirmstruct-mvp-panel .cs-btn-soft.cs-lg-control:active:not(:disabled),
+#confirmstruct-mvp-panel .cs-brand-mark:active,
+#confirmstruct-mvp-panel .cs-icon-btn:active,
+#confirmstruct-mvp-toggle.cs-lg-launcher:active,
+#confirmstruct-mvp-toggle:active {
+  transform: translateY(1px) scale(0.988);
+  box-shadow: var(--cs-interaction-press);
+}
+
+#confirmstruct-mvp-panel .cs-btn-main.cs-lg-primary:active:not(:disabled) {
+  background: #183154;
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.10),
+    inset 0 2px 5px rgba(3, 7, 18, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+#confirmstruct-mvp-panel .cs-disclosure > summary:active,
+#confirmstruct-mvp-panel .cs-details > summary:active,
+#confirmstruct-mvp-panel .cs-section-item > summary:active {
+  transform: translateY(1px) scale(0.996);
+}
+
+/* Collapse/expand choreography: keep the top-left anchor, but let the launcher be compact. */
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-toggle {
+  transform-origin: top left;
+  will-change: opacity, transform;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+#confirmstruct-mvp-panel.cs-panel-hidden {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(3px) scale(0.965);
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 220ms;
+}
+
+#confirmstruct-mvp-panel:not(.cs-panel-hidden) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateZ(0) scale(1);
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher,
+#confirmstruct-mvp-toggle {
+  width: min(112px, calc(100vw - 24px));
+  min-width: 112px;
+  max-width: min(112px, calc(100vw - 24px));
+  height: 58px;
+  padding: 0 10px 0 12px;
+  gap: 5px;
+  border-radius: 24px;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-copy {
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: 0;
+}
+
+#confirmstruct-mvp-toggle.cs-toggle-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-2px) scale(0.96);
+  transition:
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 180ms;
+}
+
+#confirmstruct-mvp-toggle:not(.cs-toggle-hidden) {
+  opacity: 1;
+  visibility: visible;
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover,
+#confirmstruct-mvp-toggle:hover {
+  transform: none;
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:active,
+#confirmstruct-mvp-toggle:active,
+#confirmstruct-mvp-toggle.cs-dragging {
+  transform: translateY(1px) scale(0.988);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #confirmstruct-mvp-panel.cs-lg-panel,
+  #confirmstruct-mvp-toggle.cs-lg-launcher,
+  #confirmstruct-mvp-panel .cs-status-card.cs-lg-status,
+  #confirmstruct-mvp-panel .cs-btn.cs-lg-glass,
+  #confirmstruct-mvp-panel .cs-lg-surface,
+  #confirmstruct-mvp-panel .cs-lg-surface-row,
+  #confirmstruct-mvp-panel .cs-lg-surface-inline,
+  .cs-tooltip.cs-lg-tooltip {
+    background: rgba(248, 251, 255, 0.86);
+    border-color: rgba(148, 163, 184, 0.3);
+    box-shadow:
+      0 18px 46px rgba(15, 23, 42, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  }
+}
+
+@media (prefers-contrast: more) {
+  #confirmstruct-mvp-panel.cs-lg-panel,
+  #confirmstruct-mvp-panel .cs-status-card.cs-lg-status,
+  #confirmstruct-mvp-panel .cs-disclosure,
+  #confirmstruct-mvp-panel .cs-details,
+  #confirmstruct-mvp-panel .cs-lg-surface,
+  #confirmstruct-mvp-panel .cs-lg-surface-row,
+  #confirmstruct-mvp-panel .cs-lg-surface-inline,
+  .cs-tooltip.cs-lg-tooltip {
+    background: rgba(248, 251, 255, 0.82);
+    color: rgba(2, 6, 23, 0.96);
+    border-color: rgba(15, 23, 42, 0.22);
+  }
+
+  #confirmstruct-mvp-panel {
+    --cs-text: rgba(2, 6, 23, 0.9);
+    --cs-text-soft: rgba(15, 23, 42, 0.76);
+    --cs-text-strong: rgba(2, 6, 23, 0.98);
+  }
+}
+
+@keyframes cs-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cs-soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(71, 84, 107, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.74);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(71, 84, 107, 0), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+}
+
+@keyframes cs-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #confirmstruct-mvp-panel *,
+  #confirmstruct-mvp-toggle,
+  .cs-tooltip {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cs-lg-glass::after,
+  .cs-lg-surface::after,
+  .cs-lg-surface-row::after,
+  .cs-lg-surface-inline::after {
+    background:
+      radial-gradient(circle at 24% 12%, rgba(255, 255, 255, 0.34), transparent 34%),
+      linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.10) 46%, transparent 74%);
+  }
+}
+
+@media (max-width: 460px) {
+  #confirmstruct-mvp-panel {
+    top: 10px;
+    right: 10px;
+    width: calc(100vw - 20px);
+  }
+
+  #confirmstruct-mvp-panel .cs-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #confirmstruct-mvp-panel .cs-step-label {
+    font-size: 9px;
+  }
+
+  #confirmstruct-mvp-panel .cs-secondary-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Final responsive Kami launcher and text-fit layer. */
+#confirmstruct-mvp-panel {
+  width: min(336px, calc(100vw - 20px));
+}
+
+#confirmstruct-mvp-panel,
+#confirmstruct-mvp-panel * {
+  overflow-wrap: anywhere;
+}
+
+#confirmstruct-mvp-panel .cs-brand-copy,
+#confirmstruct-mvp-panel .cs-status-copy,
+#confirmstruct-mvp-panel .cs-disclosure-hint,
+#confirmstruct-mvp-panel .cs-section-main,
+#confirmstruct-mvp-panel .cs-section-name,
+#confirmstruct-mvp-panel .cs-section-meta {
+  min-width: 0;
+}
+
+#confirmstruct-mvp-panel .cs-status-text,
+#confirmstruct-mvp-panel .cs-disclosure-hint,
+#confirmstruct-mvp-panel .cs-section-meta {
+  line-height: 1.35;
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher,
+#confirmstruct-mvp-toggle {
+  --cs-toggle-extra-width: 0px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 42px;
+  align-items: center;
+  width: min(calc(292px + var(--cs-toggle-extra-width, 0px)), calc(100vw - 24px));
+  min-width: min(292px, calc(100vw - 24px));
+  max-width: min(calc(292px + var(--cs-toggle-extra-width, 0px)), calc(100vw - 24px));
+  height: 58px;
+  padding: 0 14px 0 12px;
+  gap: 9px;
+  border-radius: 24px;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-status {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-copy {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 76px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-subtitle {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cs-kami-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-dot {
+  width: 7px;
+  height: 7px;
+  margin-left: 0;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-badges {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+  min-width: 18px;
+  padding: 0 6px;
+  border: 1px solid rgba(27, 54, 93, 0.12);
+  border-radius: 999px;
+  background: var(--cs-kami-sand);
+  color: var(--cs-kami-ink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-badge[data-cs-kind^="section"] {
+  padding-inline: 5px;
+  font-family: "SF Mono", "Cascadia Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-weight: 650;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-badge[data-cs-tone="warn"] {
+  border-color: rgba(159, 79, 75, 0.18);
+  background: var(--cs-kami-red-soft);
+  color: var(--cs-kami-red);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-upload {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--cs-kami-ink);
+  border-radius: 14px;
+  background: var(--cs-kami-ink);
+  background-color: var(--cs-kami-ink);
+  color: #fffdfa;
+  cursor: pointer;
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.10),
+    0 8px 18px rgba(27, 54, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    background 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-upload::before,
+#confirmstruct-mvp-toggle .cs-toggle-upload::after {
+  content: none;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-upload:hover:not(:disabled) {
+  background: #24476f;
+  box-shadow:
+    0 0 18px rgba(27, 54, 93, 0.16),
+    0 10px 22px rgba(27, 54, 93, 0.20);
+  transform: none;
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-upload:active:not(:disabled) {
+  transform: translateY(1px) scale(0.988);
+  box-shadow:
+    0 4px 12px rgba(27, 54, 93, 0.16),
+    inset 0 2px 4px rgba(3, 7, 18, 0.20);
+}
+
+#confirmstruct-mvp-toggle .cs-toggle-upload:disabled {
+  cursor: default;
+  opacity: 0.42;
+  filter: saturate(0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+#confirmstruct-mvp-toggle.cs-lg-launcher:hover,
+#confirmstruct-mvp-toggle:hover {
+  border-color: rgba(27, 54, 93, 0.18);
+  box-shadow:
+    0 0 18px rgba(27, 54, 93, 0.08),
+    0 16px 36px rgba(63, 57, 43, 0.16);
+  transform: none;
+}
+
+@media (max-width: 380px) {
+  #confirmstruct-mvp-panel {
+    width: calc(100vw - 16px);
+  }
+
+  #confirmstruct-mvp-panel .cs-header-bar {
+    padding-inline: 10px;
+  }
+
+  #confirmstruct-mvp-panel .cs-panel-scroll {
+    padding-inline: 10px;
+  }
+
+  #confirmstruct-mvp-panel .cs-status-label {
+    font-size: 18px;
+  }
+
+  #confirmstruct-mvp-panel .cs-pill {
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+
+  #confirmstruct-mvp-toggle.cs-lg-launcher,
+  #confirmstruct-mvp-toggle {
+    width: min(calc(270px + var(--cs-toggle-extra-width, 0px)), calc(100vw - 16px));
+    min-width: min(270px, calc(100vw - 16px));
+    max-width: min(calc(270px + var(--cs-toggle-extra-width, 0px)), calc(100vw - 16px));
+    grid-template-columns: 30px minmax(0, 1fr) 38px;
+    padding-right: 10px;
+  }
+
+  #confirmstruct-mvp-toggle .cs-toggle-upload {
+    width: 38px;
+    height: 38px;
+  }
+
+  #confirmstruct-mvp-toggle .cs-toggle-badge {
+    display: none;
+  }
+}

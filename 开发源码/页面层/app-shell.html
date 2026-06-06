@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConfirmStruct</title>
+
+  <!-- pdf.js（仅用于读取文字层；预览使用浏览器自带 PDF 查看器） -->
+  <script>
+__INLINE_PDFJS__
+  </script>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(
+      new Blob([__INLINE_PDFJS_WORKER_JSON__], { type: "text/javascript" })
+    );
+  </script>
+
+  <!-- SheetJS（xlsx）：用于导出 Excel -->
+  <script>
+__INLINE_XLSX__
+  </script>
+
+  <style>
+__INLINE_CSS__
+</style>
+</head>
+
+<body>
+  <div class="kami-workspace">
+    <header class="kami-topbar" data-role="header-shell">
+      <div class="kami-brand">
+        <div class="kami-brand-head">
+          <span class="kami-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7.2" y="3.5" width="11.3" height="11.3" rx="2.4" fill="currentColor" stroke="none" opacity=".16"></rect>
+              <rect x="4.5" y="6.2" width="12.3" height="12.3" rx="2.7"></rect>
+              <path d="M10.2 9.2 11 11l1.8.8L11 12.6l-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8Z" fill="currentColor" stroke="none"></path>
+              <path d="m14.3 7.7.35.8.85.35-.85.35-.35.85-.35-.85-.85-.35.85-.35.35-.8Z" fill="currentColor" stroke="none"></path>
+              <path d="M8.4 16.2h4.7"></path>
+            </svg>
+          </span>
+          <div class="kami-brand-copy">
+            <p class="kami-eyebrow">Bank Confirmation Parser</p>
+            <div class="kami-title-row">
+              <h1>ConfirmStruct</h1>
+              <span id="versionPill" class="kami-version mono"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="kami-status-card" aria-label="解析状态">
+        <div class="kami-status-content">
+          <div class="kami-status-main">
+            <div>
+              <p class="kami-label">状态</p>
+              <p id="convertStatus" class="kami-status-text">等待上传 PDF…</p>
+            </div>
+            <div class="kami-progress-meta">
+              <p class="kami-label">进度</p>
+              <p id="progressText" class="kami-progress-text mono">-</p>
+            </div>
+          </div>
+          <div class="kami-progress-track" aria-hidden="true">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+        <nav class="header-actions" data-role="header-actions" aria-label="操作">
+          <button id="reanalyzeBtn" type="button" class="app-button app-button--secondary" disabled>重新识别</button>
+          <button id="clearBtn" type="button" class="app-button app-button--accent">清空</button>
+        </nav>
+        <div id="errorBox" class="error-toast fade-toggle fade-hidden" role="status"></div>
+      </section>
+    </header>
+
+    <main class="kami-main">
+      <section id="leftPanel" class="kami-panel kami-panel--viewer" aria-label="PDF 预览">
+        <div class="kami-panel-header">
+          <div>
+            <p class="kami-label">PDF 预览</p>
+            <h2>原始函证</h2>
+            <p id="fileName" class="kami-muted">未选择文件</p>
+          </div>
+          <a id="openInNewTab" href="about:blank" target="_blank" class="app-button app-button--secondary opacity-50 pointer-events-none">
+            新标签打开
+          </a>
+        </div>
+
+        <input id="fileInput" type="file" accept="application/pdf" class="hidden" />
+
+        <div id="dropZone" class="drop-zone">
+          <div id="viewerWrap" class="viewer-surface">
+            <iframe id="pdfFrame" title="PDF Preview"></iframe>
+
+            <label id="emptyState" for="fileInput" class="empty-state">
+              <span class="empty-state__mark" aria-hidden="true">PDF</span>
+              <span class="empty-state__title">拖拽 PDF 到这里</span>
+              <span class="empty-state__subtitle">或点击此区域选择 PDF 上传</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="sectionsPanel" class="kami-panel kami-panel--sections" aria-label="表格整理">
+        <div class="kami-panel-header sections-toolbar">
+          <div>
+            <p class="kami-label">表格整理</p>
+            <h2>结构化输出</h2>
+            <p class="kami-muted">隐藏 <span id="hiddenCount" class="mono">0</span> 项“仅无”段落</p>
+          </div>
+          <div class="sections-toolbar__meta">
+            <div class="counter-cluster mono" aria-label="已显示段落数">
+              <span id="shownCount">0</span>
+              <span>/</span>
+              <span id="totalCount">0</span>
+            </div>
+            <button id="exportAllSectionsBtn" type="button" class="app-button app-button--accent">
+              导出全部 Excel
+            </button>
+          </div>
+        </div>
+
+        <div class="sections-stage">
+          <div id="sectionsPlaceholder" class="sections-placeholder fade-toggle">
+            <div class="sections-placeholder__copy">
+              <p class="kami-label">Ready</p>
+              <p>等待上传 PDF...</p>
+            </div>
+          </div>
+
+          <div id="sectionsList" class="sections-list fade-toggle fade-hidden">
+            <div class="sections-empty">上传后自动识别标题并生成列表。</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+__INLINE_SCRIPTS__
+  </script>
+</body>
+</html>

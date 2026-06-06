@@ -1,0 +1,1620 @@
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+:root {
+  --kami-paper: #f5f4ed;
+  --kami-ivory: #faf9f5;
+  --kami-glass: rgba(250, 249, 245, 0.72);
+  --kami-glass-strong: rgba(255, 255, 255, 0.58);
+  --kami-lg-x: 24%;
+  --kami-lg-y: 12%;
+  --kami-sand: #e8e6dc;
+  --kami-sand-strong: #d9d4c4;
+  --kami-line: #d8d2bf;
+  --kami-line-strong: #bdb49d;
+  --kami-ink: #1b365d;
+  --kami-text: #24231f;
+  --kami-text-soft: #5f5a4d;
+  --kami-muted: #817967;
+  --kami-danger: #8a2f27;
+  --kami-warn: #8b641d;
+  --kami-ok-bg: #e6eadf;
+  --kami-warn-bg: #f0e7cf;
+  --kami-danger-bg: #efe0dc;
+  --kami-radius-sm: 4px;
+  --kami-radius-md: 8px;
+  --kami-radius-lg: 12px;
+  --kami-radius-xl: 16px;
+  --kami-radius-panel: 24px;
+  --kami-shadow-ring: 0 0 0 1px rgba(255, 255, 255, 0.52);
+  --kami-shadow-whisper:
+    0 22px 54px rgba(15, 23, 42, 0.12),
+    0 8px 18px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.07);
+  --kami-glow-soft:
+    0 18px 34px rgba(15, 23, 42, 0.11),
+    0 8px 18px rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.07),
+    inset 0 0 22px rgba(255, 255, 255, 0.22);
+  --kami-glow-strong:
+    0 22px 42px rgba(15, 23, 42, 0.16),
+    0 10px 24px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.1),
+    inset 0 0 28px rgba(255, 255, 255, 0.28);
+  --kami-button-height: 38px;
+  --kami-button-min-width: 90px;
+  --kami-button-mini-height: 34px;
+  --kami-button-mini-min-width: 78px;
+  --kami-button-radius: 999px;
+  --kami-section-stage-inset: 12px;
+  --kami-section-list-padding: 10px;
+  --kami-section-card-padding-x: 14px;
+  --kami-action-right-guide: calc(
+    var(--kami-section-stage-inset) +
+    var(--kami-section-list-padding) +
+    var(--kami-section-card-padding-x) +
+    2px
+  );
+  --kami-transition: 180ms ease;
+
+  --kami-bank-accent: var(--kami-ink);
+  --kami-bank-soft: #e9ece5;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--kami-line-strong) var(--kami-sand);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--kami-sand);
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid var(--kami-sand);
+  border-radius: 999px;
+  background: var(--kami-line-strong);
+}
+
+body {
+  margin: 0;
+  color: var(--kami-text);
+  background:
+    linear-gradient(90deg, rgba(216, 210, 191, 0.28) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(216, 210, 191, 0.22) 1px, transparent 1px),
+    var(--kami-paper);
+  background-size: 28px 28px;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pointer-events-none {
+  pointer-events: none !important;
+}
+
+.opacity-50 {
+  opacity: 0.48 !important;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+.kami-workspace {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+}
+
+.kami-topbar {
+  display: grid;
+  grid-template-columns: minmax(360px, 4fr) minmax(480px, 6fr);
+  gap: 14px;
+  align-items: stretch;
+  min-height: 96px;
+}
+
+.kami-brand,
+.kami-status-card,
+.kami-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(250, 249, 245, 0.36) 48%, rgba(232, 230, 220, 0.26)),
+    radial-gradient(circle at 16% 0%, rgba(255, 255, 255, 0.72), transparent 36%),
+    var(--kami-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(150%) brightness(1.04);
+  box-shadow: var(--kami-shadow-ring), var(--kami-shadow-whisper);
+}
+
+.kami-brand::before,
+.kami-status-card::before,
+.kami-panel::before,
+.app-button::before,
+.counter-cluster::before,
+.section-card::before,
+.sections-placeholder__copy::before,
+.empty-state__mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.18) 34%,
+      rgba(15, 23, 42, 0.1) 74%,
+      rgba(255, 255, 255, 0.42)
+    );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.kami-brand > *,
+.kami-status-card > *,
+.kami-panel > *,
+.app-button > *,
+.counter-cluster > *,
+.section-card > *,
+.sections-placeholder__copy > *,
+.empty-state__mark > * {
+  position: relative;
+  z-index: 2;
+}
+
+.kami-brand {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: var(--kami-radius-panel);
+  box-shadow: var(--kami-shadow-ring), var(--kami-shadow-whisper);
+}
+
+.kami-brand-head {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kami-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--kami-line);
+  border-radius: 18px;
+  background: var(--kami-paper);
+  color: var(--kami-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 5px 12px rgba(63, 57, 43, 0.08);
+}
+
+.kami-brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.kami-brand-copy {
+  min-width: 0;
+}
+
+.kami-eyebrow,
+.kami-label {
+  color: var(--kami-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kami-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kami-title-row h1,
+.kami-panel-header h2 {
+  color: var(--kami-text);
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.kami-title-row h1 {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 30px;
+  line-height: 1.12;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kami-version {
+  flex: 0 0 auto;
+  color: var(--kami-ink);
+  font-size: 11px;
+  padding: 4px 7px;
+  border: 1px solid var(--kami-line);
+  border-radius: 999px;
+  background: var(--kami-sand);
+}
+
+.kami-status-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px var(--kami-action-right-guide) 12px 12px;
+  border-radius: var(--kami-radius-panel);
+}
+
+.kami-status-content {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 4px 8px;
+}
+
+.kami-status-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+
+.kami-status-text,
+.kami-progress-text,
+.kami-muted,
+.sections-placeholder,
+.section-message {
+  color: var(--kami-text-soft);
+}
+
+.kami-status-text {
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.kami-progress-meta {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.kami-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border: 1px solid var(--kami-line);
+  border-radius: 999px;
+  background: var(--kami-sand);
+}
+
+#progressBar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kami-ink);
+  transition: width var(--kami-transition);
+}
+
+.header-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--kami-button-min-width), auto);
+  align-self: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions .app-button {
+  min-width: var(--kami-button-min-width);
+  min-height: var(--kami-button-height);
+  padding: 0 16px;
+  border-radius: var(--kami-button-radius);
+}
+
+.kami-main {
+  display: grid;
+  grid-template-columns: minmax(360px, 4fr) minmax(480px, 6fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.kami-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  border-radius: var(--kami-radius-panel);
+}
+
+.kami-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+}
+
+.kami-panel-header h2 {
+  margin-top: 3px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.kami-panel-header .kami-muted {
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kami-panel-header > .app-button {
+  flex: 0 0 auto;
+  min-width: var(--kami-button-min-width);
+  min-height: var(--kami-button-height);
+  padding: 0 16px;
+  border-radius: var(--kami-button-radius);
+}
+
+.drop-zone {
+  min-height: 0;
+  padding: 12px;
+  color-scheme: light;
+}
+
+.viewer-surface {
+  position: relative;
+  height: 100%;
+  min-height: 220px;
+  color-scheme: light;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(232, 230, 220, 0.42)),
+    #ebe7da;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+#pdfFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  color-scheme: light;
+}
+
+.empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(320px, calc(100% - 48px));
+  min-height: 116px;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: var(--kami-radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(250, 249, 245, 0.32)),
+    var(--kami-glass);
+  -webkit-backdrop-filter: blur(10px) saturate(128%);
+  backdrop-filter: blur(10px) saturate(128%);
+  text-align: center;
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transform: translate(-50%, -50%);
+  transition:
+    transform var(--kami-transition),
+    border-color var(--kami-transition),
+    background var(--kami-transition),
+    box-shadow var(--kami-transition),
+    filter var(--kami-transition);
+}
+
+.empty-state:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(245, 244, 237, 0.28)),
+    rgba(250, 249, 245, 0.82);
+  box-shadow: var(--kami-glow-soft);
+  filter: brightness(1.02);
+  transform: translate(-50%, -50%);
+}
+
+.empty-state__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kami-muted);
+  box-shadow: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.empty-state__title {
+  color: var(--kami-text);
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.empty-state__subtitle {
+  color: var(--kami-muted);
+  font-size: 12px;
+}
+
+.sections-toolbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sections-toolbar__meta .app-button {
+  min-width: var(--kami-button-min-width);
+  min-height: var(--kami-button-height);
+  padding: 0 16px;
+  border-radius: var(--kami-button-radius);
+}
+
+.counter-cluster {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: 999px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(232, 230, 220, 0.42)),
+    var(--kami-sand);
+  color: var(--kami-ink);
+  font-size: 12px;
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+.sections-stage {
+  position: relative;
+  min-height: 0;
+  padding: 12px;
+}
+
+.sections-placeholder,
+.sections-list {
+  position: absolute;
+  inset: var(--kami-section-stage-inset);
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(232, 230, 220, 0.34)),
+    rgba(241, 239, 230, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+}
+
+.sections-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.sections-placeholder__copy {
+  position: relative;
+  overflow: hidden;
+  min-width: 220px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(250, 249, 245, 0.32)),
+    var(--kami-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  text-align: center;
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.sections-placeholder__copy p:last-child {
+  margin-top: 6px;
+  color: var(--kami-text);
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 18px;
+}
+
+.sections-list {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: var(--kami-section-list-padding);
+}
+
+.sections-empty {
+  padding: 18px;
+  border: 1px dashed var(--kami-line-strong);
+  border-radius: var(--kami-radius-md);
+  color: var(--kami-muted);
+  background: var(--kami-ivory);
+}
+
+.section-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(250, 249, 245, 0.22)),
+    var(--kami-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  transition: border-color var(--kami-transition), box-shadow var(--kami-transition);
+}
+
+.section-card:hover,
+.section-card.is-expanded {
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--kami-glow-soft);
+}
+
+.section-card--interactive .section-card__header {
+  cursor: pointer;
+}
+
+.section-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 76px;
+  padding: 14px var(--kami-section-card-padding-x);
+}
+
+.section-card__meta {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.section-card__title {
+  color: var(--kami-text);
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.section-card__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--kami-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.section-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid var(--kami-line);
+  border-radius: 999px;
+  background: var(--kami-sand);
+  color: var(--kami-text-soft);
+}
+
+.section-status--ok {
+  border-color: #c9d0be;
+  background: var(--kami-ok-bg);
+  color: var(--kami-ink);
+}
+
+.section-status--missing {
+  border-color: #dbc58e;
+  background: var(--kami-warn-bg);
+  color: var(--kami-warn);
+}
+
+.section-anchor {
+  color: var(--kami-muted);
+}
+
+.section-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 8px;
+}
+
+.section-card__actions .app-button {
+  min-width: var(--kami-button-mini-min-width);
+  min-height: var(--kami-button-mini-height);
+  padding: 0 12px;
+  border-radius: var(--kami-button-radius);
+}
+
+.section-card__body {
+  padding: 0 14px 14px;
+}
+
+.section-message {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.debug-snippet,
+pre.snip {
+  margin-top: 10px;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--kami-line);
+  border-radius: var(--kami-radius-md);
+  background: #f3f0e6;
+  color: var(--kami-text-soft);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.section-table-wrap {
+  max-height: 60vh;
+  margin-top: 10px;
+  overflow: auto;
+  border: 1px solid var(--kami-line);
+  border-radius: var(--kami-radius-md);
+  background: var(--kami-ivory);
+}
+
+table.vtbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table.vtbl th,
+table.vtbl td {
+  padding: 9px 10px;
+  border-right: 1px solid var(--kami-line);
+  border-bottom: 1px solid var(--kami-line);
+  color: var(--kami-text-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  vertical-align: top;
+  white-space: normal;
+  word-break: break-word;
+}
+
+td.table-number-cell,
+.table-number {
+  font-family: "SF Mono", "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+table.vtbl th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #eeeade;
+  color: var(--kami-text);
+  font-weight: 650;
+}
+
+table.vtbl tbody tr:nth-child(even) td {
+  background: #f7f5ef;
+}
+
+table.vtbl tbody tr:hover td {
+  background: #f0eadc;
+}
+
+th.sysseq,
+td.sysseq {
+  width: 42px;
+  min-width: 42px;
+  max-width: 42px;
+  color: var(--kami-muted);
+  text-align: center;
+  user-select: none;
+}
+
+.app-button,
+.btn-theme-secondary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(232, 230, 220, 0.5)),
+    var(--kami-sand);
+  color: var(--kami-text);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 11px 20px rgba(45, 54, 72, 0.12),
+    0 3px 8px rgba(63, 57, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+  transform: translateY(0);
+  transition:
+    transform var(--kami-transition),
+    border-color var(--kami-transition),
+    box-shadow var(--kami-transition),
+    background var(--kami-transition),
+    color var(--kami-transition),
+    filter var(--kami-transition),
+    opacity var(--kami-transition);
+}
+
+.app-button:hover:not(:disabled),
+.btn-theme-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--kami-glow-soft);
+  filter: brightness(1.025);
+}
+
+.app-button:active:not(:disabled),
+.btn-theme-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--kami-sand-strong);
+  box-shadow:
+    0 5px 12px rgba(15, 23, 42, 0.08),
+    inset 0 1px 2px rgba(15, 23, 42, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.44);
+}
+
+.app-button:focus-visible,
+.btn-theme-secondary:focus-visible,
+.empty-state:focus-visible {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--kami-glow-strong);
+}
+
+.app-button:disabled,
+.btn-theme-secondary:disabled,
+.app-button.opacity-40,
+.btn-theme-secondary.opacity-40 {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.app-button--accent,
+.btn-theme-secondary {
+  border-color: var(--kami-ink);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.08)),
+    var(--kami-ink);
+  color: var(--kami-ivory);
+  box-shadow:
+    0 10px 24px rgba(27, 54, 93, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24);
+}
+
+.app-button--secondary {
+  background: var(--kami-sand);
+  color: var(--kami-text);
+}
+
+.app-button--mini {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.text-theme-primary {
+  color: var(--kami-ink);
+}
+
+.fade-toggle {
+  transition: opacity var(--kami-transition);
+}
+
+.fade-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.section-body-enter {
+  animation: sectionFadeIn 180ms ease both;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ring-theme {
+  filter: brightness(1.035);
+  box-shadow: var(--kami-glow-strong) !important;
+}
+
+.error-toast {
+  position: absolute;
+  inset: 12px 18px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #d6aaa2;
+  border-radius: var(--kami-radius-md);
+  background: var(--kami-danger-bg);
+  color: var(--kami-danger);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ConfirmStruct unified Kami task workspace.
+   Keep this source layer as the canonical UI/UX system; ConfirmStruct.html is generated from it. */
+:root {
+  --kami-paper: #f5f4ed;
+  --kami-ivory: #faf9f5;
+  --kami-lg-x: 24%;
+  --kami-lg-y: 12%;
+  --kami-sand: #e8e6dc;
+  --kami-sand-strong: #d9d4c4;
+  --kami-line: rgba(53, 47, 35, 0.14);
+  --kami-line-strong: rgba(53, 47, 35, 0.24);
+  --kami-ink: #1b365d;
+  --kami-text: #20242b;
+  --kami-text-soft: #687184;
+  --kami-muted: #7a7468;
+  --kami-danger: #a3443f;
+  --kami-warn: #8a6425;
+  --kami-ok: #3f7357;
+  --kami-ok-bg: #e6eadf;
+  --kami-warn-bg: #f2e8d3;
+  --kami-danger-bg: #f1dfdc;
+  --kami-radius-sm: 8px;
+  --kami-radius-md: 12px;
+  --kami-radius-lg: 18px;
+  --kami-radius-xl: 24px;
+  --kami-radius-panel: 28px;
+  --kami-shadow-ring: 0 0 0 1px rgba(255, 255, 255, 0.70);
+  --kami-shadow-whisper:
+    0 18px 46px rgba(45, 54, 72, 0.12),
+    0 5px 14px rgba(45, 54, 72, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --kami-shadow-control:
+    0 4px 10px rgba(45, 54, 72, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.70);
+  --kami-button-height: 38px;
+  --kami-button-min-width: 90px;
+  --kami-button-mini-height: 34px;
+  --kami-button-mini-min-width: 78px;
+  --kami-button-radius: 999px;
+  --kami-section-stage-inset: 12px;
+  --kami-section-list-padding: 10px;
+  --kami-section-card-padding-x: 14px;
+  --kami-action-right-guide: calc(
+    var(--kami-section-stage-inset) +
+    var(--kami-section-list-padding) +
+    var(--kami-section-card-padding-x) +
+    2px
+  );
+  --kami-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  color: var(--kami-text);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.70), transparent 34%),
+    linear-gradient(135deg, #f7f5ee 0%, #eeece1 48%, #f6f3ea 100%);
+}
+
+.kami-workspace {
+  gap: 12px;
+  padding: 14px;
+}
+
+.kami-topbar,
+.kami-main {
+  grid-template-columns: minmax(340px, 4fr) minmax(520px, 6fr);
+  gap: 12px;
+}
+
+.kami-brand,
+.kami-status-card,
+.kami-panel {
+  border: 1px solid var(--kami-line);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(250, 249, 245, 0.42) 48%, rgba(232, 230, 220, 0.30)),
+    radial-gradient(circle at 14% 0%, rgba(255, 255, 255, 0.76), transparent 34%),
+    var(--kami-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(145%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(145%) brightness(1.03);
+  box-shadow: var(--kami-shadow-ring), var(--kami-shadow-whisper);
+}
+
+.kami-brand {
+  min-height: 88px;
+  padding: 16px 18px;
+  border-radius: var(--kami-radius-panel);
+  box-shadow: var(--kami-shadow-ring), var(--kami-shadow-whisper);
+}
+
+.kami-eyebrow,
+.kami-label {
+  color: var(--kami-muted);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.kami-title-row h1 {
+  font-size: 28px;
+  font-weight: 540;
+}
+
+.kami-version,
+.section-status,
+.counter-cluster {
+  border-color: var(--kami-line);
+  background: var(--kami-sand);
+  box-shadow: var(--kami-shadow-control);
+}
+
+.kami-status-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 88px;
+  padding: 12px var(--kami-action-right-guide) 12px 12px;
+}
+
+.kami-status-content {
+  padding: 4px 6px;
+}
+
+.kami-status-text {
+  color: var(--kami-text);
+  font-size: 14px;
+  font-weight: 560;
+}
+
+.kami-progress-track {
+  height: 8px;
+  border-color: var(--kami-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent),
+    var(--kami-sand);
+  box-shadow:
+    inset 0 1px 2px rgba(53, 47, 35, 0.10),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72);
+}
+
+#progressBar {
+  background: var(--kami-ink);
+  box-shadow:
+    0 0 0 1px rgba(27, 54, 93, 0.12),
+    0 3px 8px rgba(27, 54, 93, 0.18);
+}
+
+.header-actions {
+  grid-auto-columns: minmax(var(--kami-button-min-width), auto);
+  align-items: center;
+  gap: 7px;
+}
+
+.header-actions .app-button {
+  min-width: var(--kami-button-min-width);
+  min-height: var(--kami-button-height);
+}
+
+.kami-panel {
+  overflow: hidden;
+  border-radius: var(--kami-radius-panel);
+}
+
+.kami-panel-header {
+  min-height: 76px;
+  padding: 14px var(--kami-action-right-guide) 14px 16px;
+  border-bottom: 1px solid var(--kami-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(250, 249, 245, 0.18));
+}
+
+.kami-panel-header h2 {
+  color: var(--kami-text);
+  font-size: 20px;
+  font-weight: 540;
+}
+
+.drop-zone,
+.sections-stage {
+  padding: 10px;
+}
+
+.viewer-surface,
+.sections-placeholder,
+.sections-list {
+  border-color: var(--kami-line);
+  border-radius: var(--kami-radius-lg);
+  background: var(--kami-paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -1px 0 rgba(53, 47, 35, 0.05);
+}
+
+.empty-state {
+  border-color: var(--kami-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(250, 249, 245, 0.76)),
+    var(--kami-ivory);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+}
+
+.empty-state:hover {
+  border-color: rgba(27, 54, 93, 0.28);
+  background: var(--kami-ivory);
+  box-shadow:
+    0 10px 22px rgba(45, 54, 72, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.sections-placeholder__copy,
+.sections-empty,
+.section-card,
+.debug-snippet,
+pre.snip,
+.section-table-wrap {
+  border-color: var(--kami-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(250, 249, 245, 0.76)),
+    var(--kami-ivory);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: var(--kami-shadow-control);
+}
+
+.empty-state__mark::before {
+  display: none;
+}
+
+.sections-toolbar__meta {
+  gap: 7px;
+}
+
+.sections-toolbar__meta .app-button {
+  min-width: var(--kami-button-min-width);
+  min-height: var(--kami-button-height);
+}
+
+.counter-cluster {
+  min-height: 34px;
+  color: var(--kami-ink);
+}
+
+.sections-list {
+  gap: 8px;
+  padding: 10px;
+}
+
+.sections-placeholder__copy,
+.section-card {
+  border-radius: var(--kami-radius-lg);
+}
+
+.section-card {
+  transition:
+    border-color var(--kami-transition),
+    box-shadow var(--kami-transition),
+    filter var(--kami-transition);
+}
+
+.section-card:hover,
+.section-card.is-expanded {
+  transform: none;
+  border-color: rgba(27, 54, 93, 0.22);
+  box-shadow:
+    0 10px 22px rgba(45, 54, 72, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.section-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 14px var(--kami-section-card-padding-x);
+}
+
+.section-card__title {
+  font-size: 15px;
+  font-weight: 540;
+}
+
+.section-card__status {
+  color: var(--kami-text-soft);
+  font-size: 11px;
+}
+
+.section-status {
+  min-height: 20px;
+  padding: 1px 7px;
+}
+
+.section-status--ok {
+  border-color: rgba(63, 115, 87, 0.22);
+  background: var(--kami-ok-bg);
+  color: var(--kami-ok);
+}
+
+.section-status--missing {
+  border-color: rgba(138, 100, 37, 0.22);
+  background: var(--kami-warn-bg);
+  color: var(--kami-warn);
+}
+
+.section-table-wrap {
+  border-radius: var(--kami-radius-md);
+}
+
+table.vtbl th {
+  background: var(--kami-sand);
+  color: var(--kami-text);
+}
+
+table.vtbl td,
+table.vtbl th {
+  border-color: var(--kami-line);
+}
+
+table.vtbl tbody tr:hover td {
+  background: #f0ecdf;
+}
+
+.app-button,
+.btn-theme-secondary {
+  min-height: 34px;
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, 0.62);
+  border-radius: var(--kami-button-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.70), rgba(248, 246, 238, 0.46) 48%, rgba(217, 212, 196, 0.70)),
+    var(--kami-sand);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  color: var(--kami-text);
+  box-shadow:
+    0 12px 22px rgba(45, 54, 72, 0.14),
+    0 3px 8px rgba(63, 57, 43, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(53, 47, 35, 0.10),
+    inset 0 0 18px rgba(255, 255, 255, 0.22);
+  font-size: 12px;
+  font-weight: 650;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.app-button::after,
+.btn-theme-secondary::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--kami-lg-x, 24%) var(--kami-lg-y, 12%), rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.18) 20%, transparent 46%),
+    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.18) 46%, transparent 74%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity var(--kami-transition), filter var(--kami-transition);
+}
+
+.app-button > *,
+.btn-theme-secondary > * {
+  position: relative;
+  z-index: 2;
+}
+
+.app-button:hover:not(:disabled),
+.btn-theme-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(27, 54, 93, 0.22);
+  box-shadow:
+    0 12px 22px rgba(45, 54, 72, 0.15),
+    0 3px 8px rgba(63, 57, 43, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  filter: none;
+}
+
+.app-button--accent,
+.btn-theme-secondary {
+  border-color: var(--kami-ink);
+  background: var(--kami-ink);
+  background-color: var(--kami-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #fffdfa;
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.10),
+    0 8px 18px rgba(27, 54, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-shadow: none;
+}
+
+.app-button--accent::after,
+.btn-theme-secondary::after {
+  opacity: 0;
+}
+
+.app-button--secondary {
+  background: var(--kami-sand);
+  color: var(--kami-text);
+}
+
+.app-button--mini {
+  min-width: var(--kami-button-mini-min-width);
+  min-height: var(--kami-button-mini-height);
+  padding: 0 12px;
+  border-radius: var(--kami-button-radius);
+  font-size: 11px;
+}
+
+.error-toast {
+  inset: 10px 12px;
+  border-color: rgba(163, 68, 63, 0.22);
+  border-radius: var(--kami-radius-md);
+  background: var(--kami-danger-bg);
+  color: var(--kami-danger);
+}
+
+/* Unified interaction language shared with the browser extension:
+   hover shows light, active creates the physical press. */
+:root {
+  --kami-interaction-glow:
+    0 0 18px rgba(27, 54, 93, 0.12),
+    0 10px 22px rgba(63, 57, 43, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  --kami-interaction-glow-strong:
+    0 0 22px rgba(27, 54, 93, 0.18),
+    0 12px 26px rgba(27, 54, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --kami-interaction-press:
+    0 3px 10px rgba(63, 57, 43, 0.10),
+    inset 0 2px 4px rgba(15, 23, 42, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.app-button:hover:not(:disabled),
+.btn-theme-secondary:hover:not(:disabled),
+.section-card:hover,
+.section-card.is-expanded {
+  transform: none;
+}
+
+.app-button:hover:not(:disabled),
+.btn-theme-secondary:hover:not(:disabled) {
+  border-color: rgba(27, 54, 93, 0.20);
+  box-shadow:
+    0 12px 22px rgba(45, 54, 72, 0.15),
+    0 3px 8px rgba(63, 57, 43, 0.10),
+    0 0 14px rgba(27, 54, 93, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.74),
+    inset 0 -1px 0 rgba(53, 47, 35, 0.10),
+    inset 0 0 18px rgba(255, 255, 255, 0.20);
+  filter: brightness(1.018);
+}
+
+.app-button:hover:not(:disabled)::after,
+.btn-theme-secondary:hover:not(:disabled)::after {
+  opacity: 0.26;
+  filter: brightness(1.04);
+}
+
+.app-button--accent:hover:not(:disabled),
+.btn-theme-secondary:hover:not(:disabled) {
+  border-color: var(--kami-ink);
+  background: #24476f;
+  color: #fffdfa;
+  box-shadow:
+    0 0 18px rgba(27, 54, 93, 0.16),
+    0 10px 22px rgba(27, 54, 93, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.app-button--accent:hover:not(:disabled)::after,
+.btn-theme-secondary:hover:not(:disabled)::after {
+  opacity: 0.22;
+}
+
+.app-button:active:not(:disabled),
+.btn-theme-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.988);
+  filter: brightness(0.985) saturate(0.98);
+  box-shadow: var(--kami-interaction-press);
+}
+
+.app-button:active:not(:disabled)::after,
+.btn-theme-secondary:active:not(:disabled)::after {
+  opacity: 0.36;
+  filter: brightness(0.96);
+}
+
+.app-button--accent:active:not(:disabled),
+.btn-theme-secondary:active:not(:disabled) {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.10)),
+    #183154;
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.10),
+    inset 0 2px 5px rgba(3, 7, 18, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.empty-state:hover,
+.section-card:hover,
+.section-card.is-expanded {
+  border-color: rgba(27, 54, 93, 0.16);
+  box-shadow:
+    0 0 14px rgba(27, 54, 93, 0.055),
+    0 8px 18px rgba(63, 57, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  filter: brightness(1.01);
+}
+
+/* Responsive table preview and text-fit refinements. */
+.kami-brand,
+.kami-status-card,
+.kami-panel,
+.kami-status-main,
+.kami-panel-header,
+.section-card__header,
+.section-card__meta,
+.section-card__status {
+  min-width: 0;
+}
+
+.kami-status-text,
+.kami-progress-text,
+.kami-muted,
+.section-card__title,
+.section-anchor,
+.section-anchor--detail {
+  overflow-wrap: anywhere;
+}
+
+.section-card.is-expanded {
+  overflow: visible;
+}
+
+.section-card__body {
+  min-width: 0;
+  min-height: 0;
+}
+
+.section-table-wrap {
+  max-height: min(62vh, 720px);
+  min-height: min(320px, 48vh);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+}
+
+.sections-list {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1100px) {
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .kami-workspace {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .kami-topbar,
+  .kami-main {
+    grid-template-columns: 1fr;
+  }
+
+  .kami-topbar {
+    min-height: 0;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+
+  .kami-panel {
+    min-height: 520px;
+  }
+
+  .section-table-wrap {
+    max-height: min(58vh, 620px);
+  }
+}
+
+@media (max-width: 720px) {
+  .kami-workspace {
+    padding: 10px;
+  }
+
+  .kami-title-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .kami-title-row h1 {
+    flex-basis: 100%;
+    overflow: visible;
+    font-size: 28px;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .kami-status-main,
+  .kami-panel-header,
+  .section-card__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kami-progress-meta {
+    text-align: left;
+  }
+
+  .sections-toolbar__meta,
+  .section-card__actions {
+    justify-content: flex-start;
+  }
+
+  .app-button,
+  .btn-theme-secondary {
+    min-height: 34px;
+    white-space: normal;
+  }
+
+  .kami-panel {
+    min-height: 500px;
+  }
+
+  .kami-panel-header h2 {
+    font-size: 18px;
+  }
+
+  .section-card__title {
+    font-size: 14px;
+  }
+
+  .section-table-wrap {
+    max-height: min(54vh, 520px);
+    min-height: min(260px, 46vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

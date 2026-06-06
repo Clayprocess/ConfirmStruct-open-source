@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ConfirmStruct Content UI Fixture</title>
+  <link rel="stylesheet" href="/插件源码/confirmstruct-extension/content.css?v=20260508-preview">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(135deg, rgba(214, 223, 235, 0.92) 0%, rgba(198, 209, 225, 0.82) 48%, rgba(228, 234, 242, 0.9) 100%),
+        repeating-linear-gradient(90deg, rgba(35, 48, 70, 0.045) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg, rgba(35, 48, 70, 0.04) 0 1px, transparent 1px 48px),
+        #dbe3ee;
+      overflow-x: hidden;
+    }
+
+    .fixture-page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      color: #1f2937;
+    }
+
+    .fixture-reference {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 18px;
+      margin-top: 36px;
+      opacity: 0.92;
+    }
+
+    .fixture-card,
+    .fixture-side-card {
+      border: 1px solid rgba(96, 113, 137, 0.16);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(235, 241, 248, 0.30)),
+        rgba(226, 234, 244, 0.38);
+      box-shadow: 0 18px 48px rgba(71, 84, 107, 0.12);
+    }
+
+    .fixture-card {
+      padding: 18px;
+    }
+
+    .fixture-toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fixture-chip {
+      height: 28px;
+      min-width: 86px;
+      border-radius: 999px;
+      background: rgba(92, 107, 128, 0.16);
+    }
+
+    .fixture-chip:nth-child(2) {
+      min-width: 132px;
+      background: rgba(177, 137, 71, 0.18);
+    }
+
+    .fixture-table {
+      display: grid;
+      gap: 8px;
+    }
+
+    .fixture-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.7fr 0.5fr;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    .fixture-line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(46, 58, 78, 0.18);
+    }
+
+    .fixture-line.short {
+      width: 58%;
+    }
+
+    .fixture-side {
+      display: grid;
+      gap: 16px;
+    }
+
+    .fixture-side-card {
+      min-height: 126px;
+      padding: 16px;
+    }
+
+    .fixture-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 82px;
+    }
+
+    .fixture-bar {
+      border-radius: 12px 12px 6px 6px;
+      background: rgba(54, 69, 94, 0.18);
+    }
+
+    .fixture-bar:nth-child(1) { height: 42%; }
+    .fixture-bar:nth-child(2) { height: 74%; }
+    .fixture-bar:nth-child(3) { height: 54%; background: rgba(178, 133, 54, 0.20); }
+    .fixture-bar:nth-child(4) { height: 88%; }
+
+    .fixture-watermark {
+      position: fixed;
+      right: -40px;
+      top: 172px;
+      color: rgba(22, 31, 47, 0.08);
+      font-size: 96px;
+      font-weight: 800;
+      letter-spacing: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 760px) {
+      .fixture-reference {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="fixture-page">
+    <h1>ConfirmStruct extension demo page</h1>
+    <p>用于验证 ConfirmStruct content UI 渲染，不执行真实捕获、解析或上传。</p>
+    <div class="fixture-reference" aria-hidden="true">
+      <section class="fixture-card">
+        <div class="fixture-toolbar">
+          <span class="fixture-chip"></span>
+          <span class="fixture-chip"></span>
+          <span class="fixture-chip"></span>
+        </div>
+        <div class="fixture-table">
+          <div class="fixture-row"><span class="fixture-line"></span><span class="fixture-line short"></span><span class="fixture-line"></span></div>
+          <div class="fixture-row"><span class="fixture-line short"></span><span class="fixture-line"></span><span class="fixture-line short"></span></div>
+          <div class="fixture-row"><span class="fixture-line"></span><span class="fixture-line"></span><span class="fixture-line short"></span></div>
+          <div class="fixture-row"><span class="fixture-line short"></span><span class="fixture-line short"></span><span class="fixture-line"></span></div>
+        </div>
+      </section>
+      <aside class="fixture-side">
+        <section class="fixture-side-card">
+          <div class="fixture-bars">
+            <span class="fixture-bar"></span>
+            <span class="fixture-bar"></span>
+            <span class="fixture-bar"></span>
+            <span class="fixture-bar"></span>
+          </div>
+        </section>
+        <section class="fixture-side-card">
+          <div class="fixture-table">
+            <div class="fixture-row"><span class="fixture-line"></span><span class="fixture-line short"></span><span class="fixture-line"></span></div>
+            <div class="fixture-row"><span class="fixture-line short"></span><span class="fixture-line"></span><span class="fixture-line short"></span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div class="fixture-watermark" aria-hidden="true">CONFIRM</div>
+
+  <script>
+    const parseResult = {
+      ok: true,
+      status: "PARSED",
+      bankId: "CCB",
+      bankName: "中国建设银行",
+      pdfPageCount: 8,
+      foundSectionIds: ["s1", "s2", "s6_1"],
+      hiddenSectionIds: ["s14"],
+      failedSectionIds: ["s8"],
+      sections: [
+        { id: "s1", label: "银行存款", found: true, hidden: false, parsed: true, page: 1, rowCount: 3 },
+        { id: "s2", label: "银行借款", found: true, hidden: false, parsed: true, page: 2, rowCount: 0 },
+        { id: "s8", label: "已贴现票据", found: true, hidden: false, parsed: false, parseError: "表格结构不完整", page: 6, rowCount: 0 },
+        { id: "s14", label: "其他", found: true, hidden: true, parsed: true, page: 8, rowCount: 0 }
+      ],
+      excelPayloads: [
+        { sectionId: "s1", label: "银行存款", fileName: "s1.xlsx", base64: "SGVsbG8=", inputIndex: 0, rowCount: 3 },
+        { sectionId: "s6_1", label: "对外担保", fileName: "s6_1.xlsx", base64: "SGVsbG8=", inputIndex: 5, rowCount: 1 }
+      ],
+      importableCount: 2,
+      capturedPdf: {
+        captureMethod: "fetch",
+        sourceHash: "f1e2d3c4b5a69788",
+        bytes: 2457600,
+        pagePath: "/demo/operationpanelBank"
+      }
+    };
+
+    window.chrome = {
+      runtime: {
+        getManifest() {
+          return { version: "0.4.5" };
+        },
+        sendMessage(message) {
+          if (message && message.type === "GET_STATUS") {
+            return Promise.resolve({
+              ok: true,
+              session: {
+                lastStatus: "PDF 已完成解析",
+                lastLevel: "success",
+                parseResult
+              }
+            });
+          }
+          if (message && message.type === "START_CAPTURE") {
+            return Promise.resolve({ ok: true, message: "listening" });
+          }
+          if (message && message.type === "STOP_CAPTURE") {
+            return Promise.resolve({ ok: true });
+          }
+          return Promise.resolve({ ok: true });
+        },
+        onMessage: {
+          addListener(listener) {
+            window.__CONFIRMSTRUCT_MESSAGE_LISTENER__ = listener;
+          }
+        }
+      }
+    };
+    window.confirm = () => true;
+    window.ConfirmStructCompanyUploadAdapter = {
+      async importExcelPayloads(payloads) {
+        return {
+          success: true,
+          imported: payloads.map((payload) => ({
+            sectionId: payload.sectionId,
+            label: payload.label,
+            fileName: payload.fileName,
+            rowCount: payload.rowCount
+          })),
+          skipped: [{ sectionId: "s14", label: "其他", reason: "无需自动导入" }],
+          failed: []
+        };
+      }
+    };
+
+    window.__RUN_CONTENT_UI_SMOKE__ = async function () {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      const panel = document.getElementById("confirmstruct-mvp-panel");
+      if (!panel) throw new Error("面板未渲染。");
+      const statusLabel = panel.querySelector(".cs-status-label")?.textContent || "";
+      if (statusLabel !== "可导入") throw new Error(`状态应为可导入，实际：${statusLabel}`);
+      const panelWidth = Math.round(panel.getBoundingClientRect().width);
+      if (panelWidth > 336) throw new Error(`面板宽度应不超过 336px，实际：${panelWidth}`);
+      const importButton = document.getElementById("confirmstruct-mvp-import-excels-to-company");
+      if (!importButton || importButton.disabled) throw new Error("导入按钮应可用。");
+      if (!panel.classList.contains("cs-lg-panel") || !importButton.classList.contains("cs-lg-primary")) {
+        throw new Error("Liquid Glass 材质 class 未挂载到面板或主按钮。");
+      }
+      const beforeX = panel.style.getPropertyValue("--cs-lg-x");
+      panel.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: 160, clientY: 160 }));
+      const afterX = panel.style.getPropertyValue("--cs-lg-x");
+      if (!afterX || afterX === beforeX) throw new Error("Liquid Glass 鼠标高光未响应 pointermove。");
+      if (!importButton.textContent.includes("导入 2 个 Excel")) throw new Error("导入按钮文案不正确。");
+      if (!panel.querySelector('[data-cs-section-status="failed"]')) throw new Error("异常询证项应有状态标识。");
+      const overviewDisclosure = panel.querySelector(".cs-overview-disclosure");
+      const sectionsDisclosure = panel.querySelector(".cs-sections-disclosure");
+      if (!overviewDisclosure || overviewDisclosure.open) throw new Error("概览应默认收起。");
+      if (!sectionsDisclosure || sectionsDisclosure.open) throw new Error("询证项应默认收起。");
+      const detailsDisclosure = panel.querySelector("#confirmstruct-mvp-details");
+      if (!detailsDisclosure || !detailsDisclosure.classList.contains("cs-disclosure")) {
+        throw new Error("详情栏应使用和其他折叠栏一致的 disclosure 样式。");
+      }
+      const disclosureSummaries = panel.querySelectorAll(".cs-disclosure > summary");
+      const summaryHeights = [...disclosureSummaries].map((summary) => Math.round(summary.getBoundingClientRect().height));
+      if (new Set(summaryHeights).size !== 1) {
+        throw new Error(`三个折叠栏 summary 高度应一致，实际：${summaryHeights.join("/")}`);
+      }
+      if (panel.querySelector(".cs-section-list .cs-section-item summary")) {
+        throw new Error("询证项行不应再使用二级展开。");
+      }
+      sectionsDisclosure.open = true;
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      if (panel.querySelector(".cs-panel-section-head")) {
+        throw new Error("询证项展开后不应重复显示内部标题栏。");
+      }
+      if (panel.querySelector(".cs-section-detail")) {
+        throw new Error("询证项行内说明应由 tooltip 承担，不应直接占用列表空间。");
+      }
+      if (panel.querySelector(".cs-import-plan")) {
+        throw new Error("询证项展开区不应再显示“将导入”汇总栏。");
+      }
+      const sectionList = panel.querySelector(".cs-section-list");
+      const firstSectionItem = sectionList?.querySelector(".cs-section-item");
+      if (!sectionList || !firstSectionItem) throw new Error("询证项展开后应渲染精简列表。");
+      const sectionListStyle = getComputedStyle(sectionList);
+      const sectionItemStyle = getComputedStyle(firstSectionItem);
+      const sectionListRect = sectionList.getBoundingClientRect();
+      const sectionItemRect = firstSectionItem.getBoundingClientRect();
+      if (sectionListStyle.scrollbarGutter !== "stable") throw new Error(`询证项列表应预留滚动槽，实际：${sectionListStyle.scrollbarGutter}`);
+      if (parseFloat(sectionItemStyle.borderTopRightRadius) < 8) {
+        throw new Error("询证项行右侧应保持圆角。");
+      }
+      if (sectionItemRect.right > sectionListRect.right - 4) {
+        throw new Error("询证项行右侧不应被滚动条压住。");
+      }
+      if (panel.querySelector(".cs-header-actions")) throw new Error("展开态右上角不应再显示收起按钮。");
+      const collapseButton = document.getElementById("confirmstruct-mvp-hide");
+      if (!collapseButton || !collapseButton.classList.contains("cs-brand-mark")) {
+        throw new Error("收起功能应绑定在左上角工具图标。");
+      }
+      const panelStyle = getComputedStyle(panel);
+      const importButtonStyle = getComputedStyle(importButton);
+      if (panelStyle.getPropertyValue("--cs-kami-paper").trim() !== "#f5f4ed") {
+        throw new Error("Kami 暖纸 token 未生效。");
+      }
+      if (!importButtonStyle.backgroundColor.includes("27, 54, 93") || importButtonStyle.backgroundImage !== "none") {
+        throw new Error(`展开态主按钮应恢复为原有纯墨蓝底色，实际：${importButtonStyle.backgroundColor} / ${importButtonStyle.backgroundImage}`);
+      }
+      const overviewHint = document.getElementById("confirmstruct-mvp-overview-hint")?.textContent || "";
+      const sectionsHint = document.getElementById("confirmstruct-mvp-sections-hint")?.textContent || "";
+      if (!overviewHint.includes("2 Excel") || !sectionsHint.includes("3 项")) {
+        throw new Error(`折叠行应显示简略信息：${overviewHint} / ${sectionsHint}`);
+      }
+      if (sectionsHint.includes("导入")) {
+        throw new Error(`询证项折叠摘要应保持精简，不再显示导入明细：${sectionsHint}`);
+      }
+      const stepper = document.getElementById("confirmstruct-mvp-steps");
+      if (!stepper || stepper.closest(".cs-disclosure")) throw new Error("流程步骤应常驻显示，不应放在折叠区内。");
+      const activeStepDot = stepper.querySelector('.cs-step[data-cs-step-status="active"] .cs-step-dot');
+      if (!activeStepDot) throw new Error("流程步骤应标记当前节点。");
+      const activeStepDotStyle = getComputedStyle(activeStepDot);
+      const activeStepDotRect = activeStepDot.getBoundingClientRect();
+      const activeStepColor = activeStepDotStyle.backgroundColor.replace(/\s+/g, "");
+      if (!activeStepColor.includes("27,54,93")) throw new Error(`当前流程节点应为主题蓝色，实际：${activeStepDotStyle.backgroundColor}`);
+      if (activeStepDotStyle.animationName !== "none") throw new Error(`流程节点不应有动画，实际：${activeStepDotStyle.animationName}`);
+      if (Math.abs(activeStepDotRect.width - activeStepDotRect.height) > 0.5) {
+        throw new Error(`流程节点应为正圆形，实际：${activeStepDotRect.width}x${activeStepDotRect.height}`);
+      }
+      const activeStep = stepper.querySelector('.cs-step[data-cs-step-status="active"]');
+      const visibleStepLabel = activeStep?.querySelector(".cs-step-label");
+      if (!visibleStepLabel || getComputedStyle(visibleStepLabel).display !== "none") throw new Error("流程进度条文字默认应隐藏，仅在悬停节点时显示。");
+      if (!visibleStepLabel.textContent.includes("导入系统")) {
+        throw new Error(`当前步骤说明应显示业务文案，实际：${visibleStepLabel.textContent}`);
+      }
+      if (stepper.querySelector("[data-cs-tooltip]")) throw new Error("流程节点不应触发浮窗 tooltip。");
+      const activeHitbox = activeStep.querySelector(".cs-step-hitbox");
+      const activeHitboxRect = activeHitbox?.getBoundingClientRect();
+      if (!activeHitboxRect || activeHitboxRect.width < 50) {
+        throw new Error(`流程节点 hover 命中区应扩大为节点周围矩形，实际宽度：${activeHitboxRect?.width}`);
+      }
+      const firstStepWithLine = stepper.querySelector(".cs-step:has(.cs-step-line)");
+      const firstStepLine = firstStepWithLine?.querySelector(".cs-step-line");
+      const firstHitbox = firstStepWithLine?.querySelector(".cs-step-hitbox");
+      const firstDot = firstStepWithLine?.querySelector(".cs-step-dot");
+      const nextDot = firstStepWithLine?.nextElementSibling?.querySelector(".cs-step-dot");
+      if (!firstStepLine || !firstHitbox || !firstDot || !nextDot) throw new Error("流程进度条应包含节点、连接线和 hover 命中区。");
+      const firstLineRect = firstStepLine.getBoundingClientRect();
+      const firstHitboxRect = firstHitbox.getBoundingClientRect();
+      const firstDotRect = firstDot.getBoundingClientRect();
+      const nextDotRect = nextDot.getBoundingClientRect();
+      const lineCenterY = firstLineRect.top + firstLineRect.height / 2;
+      const firstDotCenterX = firstDotRect.left + firstDotRect.width / 2;
+      const firstDotCenterY = firstDotRect.top + firstDotRect.height / 2;
+      const nextDotCenterX = nextDotRect.left + nextDotRect.width / 2;
+      if (Math.abs(lineCenterY - firstDotCenterY) > 1 || Math.abs(firstLineRect.left - firstDotCenterX) > 1.5 || Math.abs(firstLineRect.right - nextDotCenterX) > 1.5) {
+        throw new Error("流程进度线应从节点圆心连接到下一个节点圆心。");
+      }
+      if (firstLineRect.height < 1.5) {
+        throw new Error(`流程进度线应有更明确的轨道质感，实际高度：${firstLineRect.height}`);
+      }
+      const stepperRect = stepper.getBoundingClientRect();
+      const stepperRadius = parseFloat(getComputedStyle(stepper).borderTopLeftRadius);
+      const lastDot = stepper.querySelector(".cs-step:last-child .cs-step-dot");
+      const lastDotRect = lastDot?.getBoundingClientRect();
+      const lastDotCenterX = lastDotRect.left + lastDotRect.width / 2;
+      const stepperCenterY = stepperRect.top + stepperRect.height / 2;
+      const expectedInset = stepperRadius + 12;
+      if (Math.abs(firstDotCenterX - (stepperRect.left + expectedInset)) > 1.5 || Math.abs(lastDotCenterX - (stepperRect.right - expectedInset)) > 1.5) {
+        throw new Error("流程进度首尾节点应适当内收，避免悬浮说明出界。");
+      }
+      if (Math.abs(firstDotCenterY - stepperCenterY) > 1) {
+        throw new Error("流程进度轨道应位于栏位垂直正中。");
+      }
+      const firstMidpointX = (firstDotCenterX + nextDotCenterX) / 2;
+      if (Math.abs(firstHitboxRect.left - stepperRect.left) > 1.5 || Math.abs(firstHitboxRect.right - firstMidpointX) > 1.5) {
+        throw new Error("首个流程节点 hover 命中区应从栏位左边缘延伸到相邻节点中点。");
+      }
+      const pendingStep = stepper.querySelector('.cs-step[data-cs-step-status="pending"]');
+      const pendingDotStyle = getComputedStyle(pendingStep.querySelector(".cs-step-dot"));
+      const pendingPreviousLineStyle = getComputedStyle(pendingStep.previousElementSibling.querySelector(".cs-step-line"));
+      if (pendingDotStyle.backgroundColor !== pendingPreviousLineStyle.backgroundColor) {
+        throw new Error(`未到达节点与连接线颜色应一致，实际：${pendingDotStyle.backgroundColor} / ${pendingPreviousLineStyle.backgroundColor}`);
+      }
+      if (pendingDotStyle.boxShadow.includes("0px 0px 0px 2px")) {
+        throw new Error(`未到达节点不应使用背景色外圈遮断连线：${pendingDotStyle.boxShadow}`);
+      }
+      if (pendingPreviousLineStyle.backgroundImage !== "none") {
+        throw new Error(`未到达连线不应使用渐变叠色，实际：${pendingPreviousLineStyle.backgroundImage}`);
+      }
+      if (pendingDotStyle.backgroundColor.includes("rgba")) {
+        throw new Error(`未到达节点应使用不透明材料，避免与连线透明叠色：${pendingDotStyle.backgroundColor}`);
+      }
+      const firstLabelTransform = getComputedStyle(firstStepWithLine.querySelector(".cs-step-label")).transform;
+      const lastLabelTransform = getComputedStyle(stepper.querySelector(".cs-step:last-child .cs-step-label")).transform;
+      if (firstLabelTransform !== lastLabelTransform) {
+        throw new Error("左右两侧节点文字应保持和节点垂直居中对齐。");
+      }
+      const barTargets = [
+        stepper,
+        importButton,
+        panel.querySelector(".cs-secondary-actions"),
+        panel.querySelector(".cs-overview-disclosure > summary"),
+        panel.querySelector(".cs-sections-disclosure > summary"),
+        panel.querySelector("#confirmstruct-mvp-details > summary")
+      ];
+      if (barTargets.some((target) => !target)) throw new Error("应能找到 6 个需要统一规格的横向栏。");
+      const barRects = barTargets.map((target) => target.getBoundingClientRect());
+      const barRadii = barTargets.map((target) => parseFloat(getComputedStyle(target).borderTopLeftRadius));
+      const baseBar = barRects[0];
+      barRects.forEach((rect, index) => {
+        if (Math.abs(rect.width - baseBar.width) > 2 || Math.abs(rect.height - baseBar.height) > 1) {
+          throw new Error(`6 个横向栏长宽应统一，第 ${index + 1} 个为 ${Math.round(rect.width)}x${Math.round(rect.height)}，基准为 ${Math.round(baseBar.width)}x${Math.round(baseBar.height)}`);
+        }
+      });
+      barRadii.forEach((radius, index) => {
+        if (Math.abs(radius - barRadii[0]) > 1) {
+          throw new Error(`6 个横向栏圆角应统一，第 ${index + 1} 个为 ${radius}，基准为 ${barRadii[0]}`);
+        }
+      });
+      const tooltipTarget = Array.from(document.querySelectorAll("[data-cs-tooltip]"))
+        .find((element) => element.getBoundingClientRect().width > 0 && !element.closest("[aria-hidden='true']"));
+      if (!tooltipTarget) throw new Error("应渲染自定义 tooltip 触发点。");
+      const tooltip = document.querySelector(".cs-tooltip");
+      tooltipTarget.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, clientX: 120, clientY: 120 }));
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      if (tooltip.classList.contains("cs-visible")) throw new Error("tooltip 不应在 300ms 内显示。");
+      await new Promise((resolve) => setTimeout(resolve, 260));
+      if (!tooltip.classList.contains("cs-visible")) throw new Error("tooltip 应在 500ms 停留后显示。");
+      tooltipTarget.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, clientX: 120, clientY: 120 }));
+      const panelRectBeforeCollapse = panel.getBoundingClientRect();
+      const collapseButtonRectBefore = collapseButton.getBoundingClientRect();
+      const collapseButtonOffset = {
+        left: collapseButtonRectBefore.left - panelRectBeforeCollapse.left,
+        top: collapseButtonRectBefore.top - panelRectBeforeCollapse.top
+      };
+      const panelRadius = parseFloat(getComputedStyle(panel).borderTopLeftRadius);
+      collapseButton.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      collapseButton.click();
+      await new Promise((resolve) => setTimeout(resolve, 280));
+      const launcher = document.getElementById("confirmstruct-mvp-toggle");
+      const launcherRect = launcher.getBoundingClientRect();
+      const launcherMark = launcher.querySelector(".cs-toggle-mark");
+      const launcherStatus = launcher.querySelector(".cs-toggle-status");
+      const launcherUpload = launcher.querySelector(".cs-toggle-upload");
+      const launcherMarkRect = launcherMark.getBoundingClientRect();
+      const launcherRadius = parseFloat(getComputedStyle(launcher).borderTopLeftRadius);
+      const launcherTransition = getComputedStyle(launcher).transitionProperty;
+      if (launcher.hidden) throw new Error("收起后浮窗应显示。");
+      if (!launcherStatus || !launcherStatus.textContent.includes("可导入") || !launcherStatus.textContent.includes("2 个 Excel")) {
+        throw new Error(`收起态应显示简短状态和 Excel 数量，实际：${launcherStatus?.textContent || ""}`);
+      }
+      const sectionBadges = [...launcher.querySelectorAll('.cs-toggle-badge[data-cs-kind="section"]')]
+        .map((badge) => badge.textContent.trim());
+      if (sectionBadges.join(",") !== "1,6.1") {
+        throw new Error(`收起态应显示即将导入项序号，实际：${sectionBadges.join(",")}`);
+      }
+      if (!launcherUpload || launcherUpload.disabled) {
+        throw new Error("收起态应提供可用的上传按钮。");
+      }
+      const panelVersion = document.querySelector("#confirmstruct-mvp-panel .cs-brand-version");
+      const expectedVersion = `v${window.chrome.runtime.getManifest().version}`;
+      if (!panelVersion || panelVersion.textContent.trim() !== expectedVersion) {
+        throw new Error(`插件面板版本号应来自 manifest，实际：${panelVersion?.textContent || "(missing)"}`);
+      }
+      if (launcherUpload.classList.contains("cs-lg-glass") || launcherUpload.classList.contains("cs-lg-primary")) {
+        throw new Error("收起态上传按钮不应复用外层 Liquid Glass 材质 class。");
+      }
+      const launcherUploadStyle = getComputedStyle(launcherUpload);
+      const launcherUploadBefore = getComputedStyle(launcherUpload, "::before");
+      const launcherUploadAfter = getComputedStyle(launcherUpload, "::after");
+      const primaryButtonStyle = getComputedStyle(importButton);
+      if (
+        launcherUploadStyle.backgroundColor !== primaryButtonStyle.backgroundColor ||
+        launcherUploadStyle.backgroundImage !== "none" ||
+        primaryButtonStyle.backgroundImage !== "none"
+      ) {
+        throw new Error("收起态上传按钮应与展开态主上传按钮使用同一纯墨蓝静态材质。");
+      }
+      if (!launcherUploadStyle.boxShadow.includes("inset")) {
+        throw new Error("收起态上传按钮应保留与展开态一致的内阴影层次。");
+      }
+      if (launcherUploadStyle.position !== "relative") {
+        throw new Error(`收起态上传按钮必须自带定位边界，实际：${launcherUploadStyle.position}`);
+      }
+      if (launcherUploadBefore.content !== "none" || launcherUploadAfter.content !== "none") {
+        throw new Error("收起态上传按钮默认态不应生成额外高光伪元素。");
+      }
+      if (Math.abs(launcherRect.left - panelRectBeforeCollapse.left) > 1 || Math.abs(launcherRect.top - panelRectBeforeCollapse.top) > 1) {
+        throw new Error("收起浮窗应沿用展开面板的左上锚点，避免展开收起抖动。");
+      }
+      if (launcherRect.width >= panelRectBeforeCollapse.width - 32) {
+        throw new Error(`收起浮窗应比展开面板更小巧，实际：${launcherRect.width}/${panelRectBeforeCollapse.width}`);
+      }
+      if (Math.round(launcherRect.width) !== 292 || Math.round(launcherRect.height) !== 58) {
+        throw new Error(`收起浮窗尺寸不应因导入项提示改变，实际：${Math.round(launcherRect.width)}x${Math.round(launcherRect.height)}`);
+      }
+      const manyPayloads = [
+        "s1", "s2", "s3", "s4", "s5", "s6_1", "s6_2", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s15"
+      ].map((sectionId, index) => ({
+        sectionId,
+        label: sectionId === "s15" ? "附表 资金归集账户" : `${index + 1} 项`,
+        fileName: `${sectionId}.xlsx`,
+        base64: "SGVsbG8=",
+        inputIndex: index,
+        rowCount: 1
+      }));
+      window.__CONFIRMSTRUCT_MESSAGE_LISTENER__?.({
+        type: "PARSE_RESULT",
+        payload: {
+          result: {
+            ...parseResult,
+            failedSectionIds: [],
+            sections: manyPayloads.map((payload, index) => ({
+              id: payload.sectionId,
+              label: payload.label,
+              found: true,
+              hidden: false,
+              parsed: true,
+              page: index + 1,
+              rowCount: 1
+            })),
+            excelPayloads: manyPayloads,
+            importableCount: manyPayloads.length
+          }
+        }
+      });
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const longLauncherRect = launcher.getBoundingClientRect();
+      const longSectionBadges = [...launcher.querySelectorAll('.cs-toggle-badge[data-cs-kind="section"]')]
+        .map((badge) => badge.textContent.trim());
+      const moreBadge = launcher.querySelector('.cs-toggle-badge[data-cs-kind="section-more"]')?.textContent.trim() || "";
+      if (longLauncherRect.width <= launcherRect.width + 64 || Math.round(longLauncherRect.height) !== 58) {
+        throw new Error(`15 项导入时收起浮窗应只横向变长，实际：${Math.round(longLauncherRect.width)}x${Math.round(longLauncherRect.height)}`);
+      }
+      if (longSectionBadges.join(",") !== "1,2,3,4,5,6.1,6.2,7" || moreBadge !== "+7") {
+        throw new Error(`15 项导入时收起态应显示更多序号和剩余数量，实际：${longSectionBadges.join(",")} ${moreBadge}`);
+      }
+      window.__CONFIRMSTRUCT_MESSAGE_LISTENER__?.({
+        type: "PARSE_RESULT",
+        payload: { result: parseResult }
+      });
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const restoredLauncherRect = launcher.getBoundingClientRect();
+      if (Math.round(restoredLauncherRect.width) !== 292 || Math.round(restoredLauncherRect.height) !== 58) {
+        throw new Error(`恢复 2 项导入后收起浮窗应回到默认尺寸，实际：${Math.round(restoredLauncherRect.width)}x${Math.round(restoredLauncherRect.height)}`);
+      }
+      if (launcherRadius < 18 || launcherRadius > panelRadius + 2) {
+        throw new Error(`收起浮窗圆角应保持同体系，实际：${launcherRadius}/${panelRadius}`);
+      }
+      if (Math.abs((launcherMarkRect.left - launcherRect.left) - collapseButtonOffset.left) > 1.5 ||
+          Math.abs((launcherMarkRect.top - launcherRect.top) - collapseButtonOffset.top) > 2.5) {
+        throw new Error(`收起态入口图标与展开态收起按钮应保持同一边距，实际：launcher ${Math.round(launcherMarkRect.left - launcherRect.left)},${Math.round(launcherMarkRect.top - launcherRect.top)} / expanded ${Math.round(collapseButtonOffset.left)},${Math.round(collapseButtonOffset.top)}`);
+      }
+      if (!launcherTransition.includes("opacity") || !launcherTransition.includes("transform")) {
+        throw new Error("展开/收起应包含 opacity 与 transform 过渡动画。");
+      }
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      if (tooltip.classList.contains("cs-visible")) throw new Error("点击收起不应绕过 500ms tooltip 延迟。");
+      launcher.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+      launcher.querySelector(".cs-toggle-status").click();
+      await new Promise((resolve) => setTimeout(resolve, 280));
+      if (panel.classList.contains("cs-panel-hidden")) throw new Error("点击浮窗后面板应展开。");
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      if (tooltip.classList.contains("cs-visible")) throw new Error("点击展开不应绕过 500ms tooltip 延迟。");
+      importButton.click();
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const resultPanel = document.getElementById("confirmstruct-mvp-import-report");
+      if (!resultPanel.textContent.includes("成功")) throw new Error("导入结果未回显。");
+      return {
+        statusLabel,
+        panelWidth,
+        importText: importButton.textContent.trim(),
+        sectionCount: panel.querySelectorAll(".cs-section-item").length,
+        resultText: resultPanel.textContent.trim()
+      };
+    };
+  </script>
+  <script src="/插件源码/confirmstruct-extension/content-state.js?v=20260508-preview"></script>
+  <script src="/插件源码/confirmstruct-extension/content.js?v=20260508-preview"></script>
+</body>
+</html>

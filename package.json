@@ -1,0 +1,22 @@
+{
+  "name": "confirmstruct",
+  "version": "0.4.9",
+  "private": false,
+  "description": "Browser-only bank confirmation PDF parser, Excel exporter, and extension workflow prototype.",
+  "type": "module",
+  "scripts": {
+    "build:html": "node 辅助脚本/打包/build-single-html.mjs",
+    "build:extension-core": "node 辅助脚本/打包/build-extension-core.mjs",
+    "build:extension-zip": "node 辅助脚本/打包/build-extension-zip.mjs",
+    "build": "npm run build:html && npm run build:extension-core",
+    "scan:public": "node scripts/public-scan.mjs"
+  },
+  "keywords": [
+    "pdf",
+    "excel",
+    "browser-extension",
+    "bank-confirmation",
+    "audit"
+  ],
+  "license": "MIT"
+}

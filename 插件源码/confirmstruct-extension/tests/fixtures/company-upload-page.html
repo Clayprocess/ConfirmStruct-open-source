@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ConfirmStruct Upload Adapter Fixture</title>
+</head>
+<body>
+  <main id="fixture-root"></main>
+  <script src="/插件源码/confirmstruct-extension/shared/company-upload-mapping.js"></script>
+  <script src="/插件源码/confirmstruct-extension/company-upload-adapter.js"></script>
+  <script>
+    function renderInputs(count, disabledIndexes) {
+      const root = document.getElementById("fixture-root");
+      root.innerHTML = "";
+      window.__UPLOAD_EVENTS__ = [];
+      for (let i = 0; i < count; i++) {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.dataset.index = String(i);
+        if (disabledIndexes && disabledIndexes.includes(i)) input.disabled = true;
+        input.addEventListener("input", () => {
+          window.__UPLOAD_EVENTS__.push({ type: "input", index: i, fileName: input.files?.[0]?.name || "" });
+        });
+        input.addEventListener("change", () => {
+          window.__UPLOAD_EVENTS__.push({ type: "change", index: i, fileName: input.files?.[0]?.name || "" });
+        });
+        root.appendChild(input);
+      }
+    }
+
+    function appendConfirmStructOwnedInput() {
+      document.getElementById("confirmstruct-mvp-panel")?.remove();
+      const panel = document.createElement("div");
+      panel.id = "confirmstruct-mvp-panel";
+      panel.setAttribute("data-confirmstruct-root", "true");
+      const input = document.createElement("input");
+      input.id = "confirmstruct-mvp-manual-file";
+      input.type = "file";
+      input.accept = "application/pdf,.pdf";
+      input.hidden = true;
+      input.dataset.confirmstructOwned = "true";
+      input.setAttribute("data-confirmstruct-owned", "true");
+      panel.appendChild(input);
+      document.body.appendChild(panel);
+      return input;
+    }
+
+    function makePayload(sectionId, fileName) {
+      return {
+        sectionId,
+        label: sectionId,
+        fileName,
+        mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        base64: "SGVsbG8=",
+        byteLength: 5,
+        rowCount: 1,
+        columnCount: 1,
+        inputIndex: sectionId === "s15" ? 15 : 0
+      };
+    }
+
+    window.__RUN_UPLOAD_ADAPTER_SMOKE__ = async function () {
+      const adapter = window.ConfirmStructCompanyUploadAdapter;
+      if (!adapter || typeof adapter.importExcelPayloads !== "function") {
+        throw new Error("上传适配层未注册。");
+      }
+
+      renderInputs(16, []);
+      appendConfirmStructOwnedInput();
+      const totalFileInputCountWithOwnedInput = document.querySelectorAll('input[type="file"]').length;
+      const scanCountWithOwnedInput = adapter.scanUploadInputs().length;
+      const validReport = await adapter.importExcelPayloads([
+        makePayload("s1", "s1.xlsx"),
+        makePayload("s15", "s15.xlsx"),
+        { ...makePayload("s2", "empty.xlsx"), base64: "" }
+      ]);
+
+      const validFiles = Array.from(adapter.scanUploadInputs()).map((input) =>
+        input.files?.[0] ? { name: input.files[0].name, type: input.files[0].type, size: input.files[0].size } : null
+      );
+      const validEvents = window.__UPLOAD_EVENTS__.slice();
+
+      renderInputs(15, []);
+      const countReport = await adapter.importExcelPayloads([makePayload("s1", "s1.xlsx")]);
+
+      renderInputs(16, [0]);
+      const disabledReport = await adapter.importExcelPayloads([makePayload("s1", "s1.xlsx")]);
+
+      return {
+        validReport,
+        validFiles,
+        validEvents,
+        totalFileInputCountWithOwnedInput,
+        scanCountWithOwnedInput,
+        countReport,
+        disabledReport
+      };
+    };
+  </script>
+</body>
+</html>

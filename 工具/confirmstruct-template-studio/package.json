@@ -1,0 +1,83 @@
+{
+  "name": "confirmstruct-template-studio",
+  "productName": "ConfirmStruct Template Studio",
+  "version": "0.1.0",
+  "private": true,
+  "author": "ConfirmStruct",
+  "description": "Cross-platform visual template editor for unknown bank confirmation PDFs.",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:electron": "node scripts/start-electron-dev.mjs",
+    "electron": "electron .",
+    "icons": "node scripts/generate-app-icons.mjs",
+    "clean": "node scripts/clean.mjs",
+    "smoke": "pnpm smoke:pdf && pnpm smoke:production && pnpm smoke:electron && pnpm smoke:production-flow",
+    "smoke:pdf": "pnpm build && node scripts/smoke-real-pdf.mjs",
+    "smoke:production": "pnpm build && node scripts/smoke-production-export.mjs",
+    "smoke:electron": "pnpm build && node scripts/smoke-electron.mjs",
+    "smoke:production-flow": "pnpm build && node scripts/smoke-electron-production-flow.mjs",
+    "pack:all:dir": "pnpm build && electron-builder --dir && electron-builder --win --x64 --dir",
+    "smoke:packaged:mac": "pnpm pack:dir && node scripts/smoke-packaged-mac.mjs",
+    "smoke:packaged:win": "pnpm pack:dir && node scripts/smoke-packaged-win.mjs",
+    "smoke:packaged:contents": "node scripts/smoke-packaged-contents.mjs",
+    "smoke:packaged": "pnpm pack:all:dir && node scripts/smoke-packaged-contents.mjs && node scripts/smoke-packaged-mac.mjs && node scripts/smoke-packaged-win.mjs",
+    "release:check": "node scripts/release-readiness.mjs --strict",
+    "release:check:local": "node scripts/release-readiness.mjs",
+    "release:audit:local": "node scripts/release-audit.mjs --local",
+    "release:audit": "node scripts/release-audit.mjs",
+    "release:manifest": "node scripts/release-manifest.mjs",
+    "release:manifest:check": "node scripts/release-manifest.mjs --check",
+    "build": "pnpm clean && tsc -p tsconfig.electron.json && tsc --noEmit -p tsconfig.json && vite build",
+    "pack:dir": "pnpm build && electron-builder --dir",
+    "dist:mac": "pnpm build && electron-builder --mac",
+    "dist:win": "pnpm build && electron-builder --win --x64",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "com.confirmstruct.template-studio",
+    "icon": "build/icon",
+    "productName": "ConfirmStruct Template Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.4.394",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@types/node": "^24.10.3",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.8.1",
+    "playwright-core": "^1.60.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.3",
+    "vitest": "^4.0.15"
+  }
+}

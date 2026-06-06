@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>ConfirmStruct Parser</title>
+</head>
+<body>
+  <div hidden>
+    <span id="versionPill"></span>
+    <button id="reanalyzeBtn" type="button"></button>
+    <button id="clearBtn" type="button"></button>
+    <input id="fileInput" type="file">
+    <div id="dropZone"></div>
+    <label id="emptyState"></label>
+    <div id="viewerWrap"></div>
+    <div id="errorBox" class="fade-hidden"></div>
+    <div id="fileName"></div>
+    <iframe id="pdfFrame" title="PDF Preview"></iframe>
+    <a id="openInNewTab" href="about:blank"></a>
+    <div id="convertStatus"></div>
+    <div id="progressText"></div>
+    <div id="progressBar"></div>
+    <div id="sectionsPanel"></div>
+    <div id="sectionsList"></div>
+    <div id="sectionsPlaceholder"></div>
+    <span id="shownCount"></span>
+    <span id="totalCount"></span>
+    <span id="hiddenCount"></span>
+    <button id="exportAllSectionsBtn" type="button"></button>
+  </div>
+  <script src="../vendor/pdfjs/pdf.min.js"></script>
+  <script src="../vendor/xlsx/xlsx.full.min.js"></script>
+  <script src="../core/confirmstruct-core-bundle.js"></script>
+  <script src="../shared/company-upload-mapping.js"></script>
+  <script src="parser-runtime.js"></script>
+</body>
+</html>
